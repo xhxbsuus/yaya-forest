@@ -1,0 +1,84 @@
+/* 萤火林 · 微笑剧场 */
+#challenge{--mc:min(1svh,1.03vw);background:radial-gradient(ellipse at center,#138d9938,transparent 52%),linear-gradient(#00112b80 0%,#05273120 43%,#00213313 62%,#011421cb 85%,#001621 100%),url(../assets/night.webp?v=3add1ab25b82c521) center center/cover}
+#challenge .mc-symbols{position:absolute}
+.mc-head,.mc-foot,.mc-show{position:absolute;left:50%;translate:-50%;isolation:isolate;width:100%}
+.mc-head{top:6.3%;pointer-events:none;z-index:4}
+.mc-head .ornament{font-size:clamp(14px,2.2svh,24px);letter-spacing:.22em;gap:.8em;color:#ffe8a8}
+.mc-head #count{line-height:1.12;letter-spacing:.09em;color:#ffca52}
+#challenge .mc-head h2{margin-top:.95svh;font-size:min(8.2svh,8vw);color:#fff6cb;text-shadow:0 .05em #945521,0 .09em #522916,0 .14em #162e2e,0 .17em .28em #001121bb;letter-spacing:.035em}
+.mc-head h2 span{color:#ffd257}
+#challenge .tip{margin:1.9svh auto 0;font-size:clamp(15px,2.18svh,28px);color:#fff8db;text-shadow:0 2px 7px #071321}
+.mc-show{width:calc(var(--mc)*104);height:calc(var(--mc)*50);top:50.1%;translate:-50% -50%;pointer-events:none}
+#challenge .model-wrap{position:absolute;width:100%;height:100%;inset:0;margin:0;pointer-events:none}
+#challenge #molar{width:47%;height:98%;left:26.5%;top:0;pointer-events:auto;z-index:4}
+.mc-wood{position:absolute;bottom:-3%;width:99%;left:.5%;height:27%;border-radius:50%;background:radial-gradient(ellipse at 50% 39%,#fff0a080,#e8b85628 62%,#ad6027 71%),repeating-radial-gradient(ellipse at 43% 42%,#dda45c 0%,#f1bc6c 2%,#dfac57 4%,#db9743 5%,#e6a453 7%);border:.3svh solid #ffc86e;box-shadow:inset 0 -.58svh #c7742c,inset 0 0 1svh .2svh #ffe783,0 .48svh #ffd06f,0 .74svh #b97931,0 1.3svh #82431e,0 2.1svh #632e16,0 2.6svh #e69c47,0 3svh #8e5321,0 3.7svh #4c2314,0 5svh 4svh 1svh #010914cf,0 -.2svh 5svh #ffe9803d;transition:all .55s var(--ease)}
+.mc-wood span{display:block;position:absolute;inset:4% 6%;border-radius:50%;border:.12svh solid #ffd66e;background:radial-gradient(ellipse at 50% 54%,#70261485,transparent 29%),radial-gradient(ellipse at 15% 46%,#642a198f,transparent 16%),radial-gradient(ellipse at 87% 46%,#642a1975,transparent 10%)}
+.mc-guide{position:absolute;left:7%;bottom:9%;height:56%;filter:drop-shadow(0 .6svh .45svh #2315215e);transform-origin:50% bottom;animation:mcWave 3.3s ease-in-out infinite alternate}
+@keyframes mcWave{to{transform:rotate(-6deg) scale(1.013)}}
+#challenge .mc-brush{height:64%;width:14%;position:absolute;top:27%;left:76%;cursor:grab;touch-action:none;pointer-events:auto;transform-origin:60% 55%;rotate:-26deg;filter:drop-shadow(.4svh .6svh .4svh #0821275c);z-index:7;transition:translate .52s var(--spring),rotate .46s var(--spring);animation:mcBob 1.8s alternate infinite ease-in-out;will-change:translate}
+#challenge .mc-brush svg{display:block;height:100%;width:100%;overflow:visible}
+#challenge .mc-brush:hover{rotate:-36deg}
+#challenge .mc-brush.mc-pick{rotate:-46deg;cursor:grabbing;transition:none;animation:none;scale:1;z-index:12}
+#challenge .mc-brush.mc-pick+.mc-invite{opacity:0}
+@keyframes mcBob{from{transform:translateY(.32svh)}to{transform:translateY(-1svh) rotate(4deg)}}
+.mc-invite{position:absolute;top:14%;left:79%;font-size:clamp(14px,2.1svh,26px);font-weight:750;color:#fff1a2;letter-spacing:.06em;text-shadow:0 2px 4px #001424;rotate:8deg;transition:opacity .2s}
+.mc-invite svg{position:absolute;width:3.1em;left:-1.1em;top:100%;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mc-foot{bottom:3.3%;z-index:5;pointer-events:none}
+#challenge .lamps{position:relative;inset:auto;mix-blend-mode:normal;gap:min(5vw,7svh)}
+#challenge .lamp{position:relative;inset:auto;transform:none;height:auto;width:auto;pointer-events:auto;filter:none}
+#challenge .lamp.lit:after{display:none}
+#challenge #surfaces button{--light:inherit;color:#ffefbf;padding:0 1em 0 .2em;position:relative;min-width:0;font-size:clamp(17px,2.55svh,33px);gap:.45em;border-radius:3em;height:2.56em;background:linear-gradient(#204951ee,#0b2930f5);border:.09em solid #e9be73;box-shadow:inset 0 -.2em #0b2225,0 .15em #754225,0 .22em #d0a35f,0 .45em 1em #0009}
+#challenge #surfaces button svg{width:2.78em;height:3.5em;color:color-mix(in srgb,var(--light),#09262d 50%);overflow:visible;transition:color .4s,filter .5s,transform .45s var(--spring);transform-origin:50% center}
+#challenge #surfaces button:hover svg{transform:rotate(-9deg) scale(1.11);color:var(--light)}
+#challenge #surfaces button.done svg{color:var(--light);filter:drop-shadow(0 0 .28em var(--light))}
+#challenge #surfaces button.done{color:#183435;background:linear-gradient(white,var(--light));border-color:#fffcd8;box-shadow:inset 0 -.12em #424a563b,0 .15em #754225,0 .22em #d0a35f,0 0 1.75em color-mix(in srgb,var(--light),transparent 50%)}
+.mc-help{font-size:clamp(13px,1.9svh,22px);margin-top:2.4svh;color:#ffefcada}
+#challenge .finish{pointer-events:auto;gap:3svh;margin-bottom:2.8svh}
+#challenge.victory #surfaces,#challenge.victory .mc-help{display:none}
+#challenge.victory .mc-wood{scale:1.13 1.12}
+#challenge.victory .model-wrap *{pointer-events:none!important}
+#challenge.victory .cheer{bottom:12%;width:104%;height:auto;aspect-ratio:3.23;left:-2%}
+#challenge.victory .cheer:after{display:none}
+.mc-wire{position:absolute;width:44%;height:48%;top:-31%;left:-6%;rotate:-12deg;border-radius:50%;border-bottom:3px solid #5a4421;box-shadow:0 .17svh #fdda8866;pointer-events:none}
+.mc-other{left:auto;right:-6%;scale:-1 1;rotate:12deg}
+.mc-wire i{position:absolute;width:1.05svh;height:1.48svh;background:#fff8b2;border-radius:50% 50% 50% 50% / 35% 35% 68% 68%;box-shadow:0 0 .3svh .1svh #fff9ad,0 0 1svh .39svh #ffc53b,0 0 2.8svh 1.3svh #ff902e70;animation:mcEmber 2.2s infinite alternate}
+@keyframes mcEmber{to{opacity:.52}}
+.mc-lights{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.mc-lights span{position:absolute;inset:-1% auto 0 26%;width:48%;height:100%;background:linear-gradient(currentColor,transparent 93%);mask-image:conic-gradient(from 149deg at 50% 0, transparent 0deg,black 28deg,#000f 35deg,transparent 62deg),linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-composite:intersect;opacity:.07;transform-origin:top center;transition:opacity .65s}
+.mc-lights span:first-child{color:#74ffcc;left:-4%;rotate:-23deg}
+.mc-lights span:nth-child(2){color:#ffcf69}
+.mc-lights span:last-child{color:#ca95ff;left:56%;rotate:23deg}
+.mc-lights span.lit{opacity:.6;animation:beam 2.6s infinite alternate ease-in-out}
+.mc-orbits{position:absolute;inset:0;z-index:10}
+.mc-orbits i{display:block;position:absolute;translate:-50% -50%;border-radius:50%;aspect-ratio:1;background:radial-gradient(ellipse at 27% 24%,#fff 0 5%,#fff6 9%,transparent 24%),radial-gradient(circle at 70% 86%,#f9b9ff9e,transparent 33%),radial-gradient(circle,#9af0ff0d 18%,#94f0ff20 47%,#74f3ff99 64%,#fcf7ff 73%);box-shadow:inset 0 0 0 1px #fff9,0 0 1svh #66ffec44}
+#challenge:not(.active) *{animation-play-state:paused!important}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+ #challenge{--mc:min(1.17vw,.97svh)}
+ .mc-head{top:13%}
+ #challenge .mc-head h2{font-size:min(11vw,7.4svh);margin-top:1.7svh}
+ #challenge .tip{font-size:min(4vw,2.3svh);width:95vw;min-height:0}
+ .mc-show{top:52%}
+ #challenge #molar{width:48%;left:26%;height:115%;top:-14%}
+ .mc-guide{height:44%;left:11.7%;bottom:12%}
+ #challenge .mc-brush{height:52%;left:72%;top:32%}
+ .mc-invite{font-size:min(3.4vw,2svh);top:6%;left:73%}
+ .mc-foot{bottom:6.6%}
+ #challenge #surfaces button{font-size:min(4vw,2.35svh);padding-right:.64em;height:2.9em;gap:.15em}
+ #challenge #surfaces button svg{width:2.4em;height:3.1em}
+ #challenge .lamps{gap:2.8vw}
+ #challenge.victory .cheer{width:80%;left:10%}
+ .mc-wire{top:-37%;width:58%;left:-14%;height:48%}
+ .mc-other{left:auto;right:-14%}
+ .mc-wire i{width:.72svh;height:.94svh}
+ .mc-lights span{width:95%;left:2.5%;mask-image:conic-gradient(from 164deg at 50% 0,transparent 0deg,#000 15deg,#000 17deg,transparent 32deg),linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent);mask-composite:intersect}
+ .mc-lights span:first-child{left:-25%;rotate:-13deg}
+ .mc-lights span:last-child{left:30%;rotate:13deg}
+ .mc-wood{width:86%;left:7%}
+}
+
+
+/* Diffuse contact shadows sit on the timber, independent of the spinning mesh. */
+#challenge #molar::before{content:"";position:absolute;inset:85% 6% 1%;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 26% 49%,#5725198a,transparent 27%),radial-gradient(ellipse at 74% 49%,#5725198a,transparent 27%),radial-gradient(ellipse at center,#662b2082,transparent 70%);transition:opacity .3s,transform .38s}
+#challenge #molar.mc-overhead::before{opacity:.55;transform:scaleX(.85)}
+.mc-orbits{pointer-events:none}
+.mc-orbits i.mc-glint{background:#fffde0;box-shadow:none;clip-path:polygon(50% 0,59% 35%,68% 42%,100% 50%,68% 58%,59% 65%,50% 100%,41% 65%,32% 58%,0 50%,32% 42%,41% 35%);border-radius:0}

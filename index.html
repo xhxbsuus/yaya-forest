@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103837"><title>森林谜影 · 牙牙精灵 · 微笑寻宝</title>
+<link rel="icon" href="assets/icon.svg?v=1a154aae511294d7"><link rel="preload" href="assets/forest.webp?v=5a405d67e5a164f2" as="image">
+<link rel="stylesheet" href="css/box.css?v=c119a2b4dfebcf8c"><link rel="stylesheet" href="css/ticket.css?v=84337372607de599"><link rel="stylesheet" href="css/site.css?v=fc51f16b81485b0b">
+<link rel="stylesheet" href="css/molar.css?v=e76a4300cd9bdeef">
+<link rel="stylesheet" href="css/gacha.css?v=55d238e33e6b3075">
+<link rel="stylesheet" href="css/night.css?v=e55af334fcfbaa56">
+<link rel="stylesheet" href="css/expo.css?v=72a8790e0f48117f">
+<link rel="stylesheet" href="css/puzzle.css?v=c57a33126ace7f59">
+<link rel="stylesheet" href="css/revision.css?v=a65116f20536d15d">
+<link rel="stylesheet" href="css/pairs.css?v=a5dbfb71b0fc62cc"><link rel="stylesheet" href="css/studio.css?v=aa14b77fd074d2dd">
+<link rel="stylesheet" href="css/magnets.css?v=0b7a5f17edce9a52"><link rel="stylesheet" href="css/showcase.css?v=570c0e1d5f56a2b2"><link rel="stylesheet" href="css/cabinet.css?v=647a55cf95f11759">
+<link rel="stylesheet" href="css/trail.css?v=af82805fc7df961e">
+<link rel="stylesheet" href="css/binder.css?v=66674d9517c760c8">
+<link rel="stylesheet" href="css/shelf.css?v=dca56a9b9a037916">
+<link rel="stylesheet" href="css/moon.css?v=d7c07a7a870f1cb8">
+<link rel="stylesheet" href="css/bag.css?v=cb98cd7e9e1f1f19">
+<link rel="stylesheet" href="css/viewfinder.css?v=c3a0ae6c62479099">
+<link rel="stylesheet" href="css/lantern.css?v=cf78b8d82caab547">
+<link rel="stylesheet" href="css/inplace.css?v=9922c14f37463487">
+<meta name="robots" content="noindex,noarchive">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="star" viewBox="0 0 32 32"><path d="M16 0Q18 13 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0" fill="currentColor"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="leaf" viewBox="0 0 50 50"><path d="M2 44Q4 10 48 2Q47 44 2 44" fill="url(#leafG)" stroke="#114636" stroke-width="1.6"/><path d="M3 43 36 13Q22 34 3 43" fill="#fff190"/></symbol>
+<linearGradient id="leafG" x2="0.9" y2="1"><stop stop-color="#dcff7c"/><stop offset=".5" stop-color="#8bd64a"/><stop offset="1" stop-color="#28a35c"/></linearGradient>
+<linearGradient id="honey" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="#fffef0"/><stop offset=".37" stop-color="#fff7b2"/><stop offset="1" stop-color="#ffc255"/></linearGradient>
+<linearGradient id="mint" x2=".12" y2=".95"><stop stop-color="#fcffbc"/><stop offset=".37" stop-color="#e2fa79"/><stop offset="1" stop-color="#9cde43"/></linearGradient>
+<radialGradient id="petal"><stop stop-color="#fff6c4"/><stop offset="1" stop-color="#fffefa"/></radialGradient>
+<radialGradient id="pollen" cx=".32" cy=".2" r=".8"><stop stop-color="#fff685"/><stop offset=".7" stop-color="#ffbd25"/><stop offset="1" stop-color="#de781c"/></radialGradient>
+<symbol id="daisy" viewBox="-34 -34 68 68"><g fill="url(#petal)" stroke="#ffeec1" stroke-width="1"><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(0)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(40)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(80)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(120)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(160)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(200)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(240)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(280)"/><ellipse cy="-17" rx="7.4" ry="14.5" transform="rotate(320)"/></g><circle r="12" fill="url(#pollen)"/></symbol>
+</defs></svg>
+<header>
+<button class="brand" data-go="0" aria-label="返回剧场首页"><img src="assets/icon.svg?v=1a154aae511294d7" alt=""><span>牙牙精灵<small>YAYA  THEATRE</small></span></button>
+<div class="tools"><button class="tool vf-shortcut" data-local="7" aria-label="微笑魔法相机"><svg viewBox="0 0 26 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h4l2-3h8l2 3h4q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z"/><circle cx="13" cy="13" r="4.6"/></g></svg><b>微笑相机</b></button><button class="tool fy-shortcut" aria-label="打开森林绘本馆" data-local="11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg><b>绘本馆</b></button><button class="tool tr-shortcut" data-local="5" aria-label="去森林寻宝"><svg viewBox="0 0 26 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6l7-3 8 3 7-3v16l-7 3-8-3-7 3zM9 3v16m8-13v16"/></svg><b>去寻宝</b></button><button class="sound tool" aria-label="打开背景音效" title="背景音乐与互动音效" aria-pressed="false"><span><i></i><i></i><i></i><i></i><i></i></span></button><button id="menuBtn" class="tool" aria-label="打开章节目录"><span class="menuicon"></span><b>目录</b></button></div>
+</header>
+<nav id="rail" aria-label="十三个章节"></nav>
+<div id="flash"></div><canvas id="magic" aria-hidden="true"></canvas>
+<div id="velvet" aria-hidden="true"><i></i><i></i></div>
+<button id="companion" data-local="12" aria-label="查看我的伙伴纪念票"><img alt=""><b><span></span><small></small></b></button>
+<main>
+<section id="home" class="scene dark active" aria-label="森林谜影">
+  <div class="woods"></div>  <div class="he-glade" aria-hidden="true"></div>
+  <button type="button" class="he-pull" aria-label="拉星星，切换到夜晚" aria-pressed="false">
+   <span>
+    <i></i>
+    <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#ntStar"/>
+     <g fill="#87451b"><ellipse cx="37" cy="46" rx="3.4" ry="5"/><ellipse cx="63" cy="46" rx="3.4" ry="5"/></g>
+     <path d="M43 53q7 9 14 0" fill="none" stroke="#87451b" stroke-width="3.6" stroke-linecap="round"/>
+     <g fill="#ff9562"><ellipse cx="28" cy="54" rx="7" ry="4"/><ellipse cx="72" cy="54" rx="7" ry="4"/></g>
+     <path d="M15 17q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M77 7q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="#fffdee"/>
+    </svg>
+    <b>拉一拉</b>
+   </span>
+  </button>
+<div class="sunray"></div><div class="shade"></div>
+  <div class="hero-head">
+   <div class="ornament"><i></i>儿童口腔科普剧<i></i></div>
+   <h1 aria-label="森林谜影"><svg id="titleArt" aria-hidden="true" viewBox="0 0 880 280"></svg></h1>
+  </div>
+  <div class="company"></div>
+  <div class="ticket-entry">
+    <button class="tear" id="tear" aria-label="撕票入场"><span><svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 7h26v5a4 4 0 0 0 0 8v5H3v-5a4 4 0 0 0 0-8z"/><path d="M21 7v3m0 3v2m0 3v2m0 3v2"/></g><use href="#star" x="7" y="10" width="12" height="12"/></svg>撕票入场</span><i><svg><use href="#arr"/></svg></i></button>
+    <span class="scrollhint">向下探索 <svg viewBox="0 0 12 8"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+  </div>
+</section>
+<section id="cast" class="scene light" aria-label="认识战队">
+ <div class="cast-inner inner">
+  <div class="cards" aria-label="横滑换人，点击翻面"></div>
+  <div class="bio">
+   <div class="kicker">牙牙精灵战队</div><div class="rolename"><h2 id="roleName"></h2><span id="roleJob"></span></div>
+   <p id="roleDesc"></p><div id="badges"></div>
+   <div class="cast-actions"><button class="primary" id="partner">选为伙伴 <svg><use href="#arr"/></svg></button><button class="linkbtn" id="matchBtn">装备翻翻乐 <svg><use href="#arr"/></svg></button></div>
+  </div>
+ </div>
+</section>
+<section id="story" class="scene dark" aria-label="故事剧场">
+ <div class="st-fold left"></div><div class="st-fold right"></div>
+ <div class="curtain left"></div><div class="curtain right"></div>
+ <div class="story-inner inner">
+  <div class="kicker">森林谜影</div><h2>牙牙故事剧场</h2>
+  <div id="cinema">
+   <div class="marquee"></div>
+   <video playsinline preload="none" poster="assets/poster.jpg?v=09236ea512400764" src="assets/scene.mp4?v=e7c975748cef9427" aria-label="森林谜影舞台剧现场片段"></video>
+   <button class="play" aria-label="播放舞台剧现场片段"><span><svg viewBox="0 0 40 40"><path fill="currentColor" d="M11 8Q11 4 15 6L34 18Q37 20 34 22L15 34Q11 36 11 32Z"/></svg></span><b>现场片段 · 00:12</b></button>
+  </div>
+  <button class="linkbtn" data-go="3">下一幕，轮到你点亮舞台 <svg><use href="#arr"/></svg></button>
+ </div>
+ <img class="watcher w1" src="assets/c0.webp?v=c2774154da1a365d" alt=""><img class="watcher w2" src="assets/c3.webp?v=ca90bfc91d9f8e44" alt="">
+</section>
+<section id="challenge" class="scene dark" aria-label="点亮微笑剧场">
+ <svg class="mc-symbols" aria-hidden="true" width="0" height="0"><defs>
+ <linearGradient id="mc-brass"><stop stop-color="#723b2b"/><stop offset=".14" stop-color="#e69c42"/><stop offset=".26" stop-color="#fff7a4"/><stop offset=".45" stop-color="#ffcc69"/><stop offset=".71" stop-color="#bc5c28"/><stop offset=".94" stop-color="#ffa754"/><stop offset="1" stop-color="#9a4826"/></linearGradient>
+ <linearGradient id="mc-teal"><stop stop-color="#146b76"/><stop offset=".19" stop-color="#51d7c1"/><stop offset=".33" stop-color="#e1ffff"/><stop offset=".45" stop-color="#7aefdf"/><stop offset=".84" stop-color="#1eb8c1"/><stop offset="1" stop-color="#266483"/></linearGradient>
+ <linearGradient id="mc-milk"><stop stop-color="#fffff4"/><stop offset=".32" stop-color="#fffce7"/><stop offset="1" stop-color="#8ccae0"/></linearGradient>
+ <radialGradient id="mc-glass" cx=".32" cy=".25" r=".78"><stop stop-color="#ffffff" stop-opacity=".77"/><stop offset=".26" stop-color="#ffffff" stop-opacity=".19"/><stop offset=".8" stop-color="#021c42" stop-opacity=".35"/><stop offset="1" stop-color="#8affea" stop-opacity=".18"/></radialGradient>
+ <symbol id="mc-lantern" viewBox="0 0 100 125">
+ <g stroke="url(#mc-brass)" stroke-width="5" fill="none"><circle cx="50" cy="18" r="13"/><path d="M20 103C-6 84 20 45 19 32M80 103C106 84 80 45 81 32"/></g>
+ <path d="M25 35Q20 56 19 78C18 112 82 112 81 78L75 35Z" fill="currentColor"/>
+ <path d="M25 35Q20 56 19 78C18 112 82 112 81 78L75 35Z" fill="url(#mc-glass)"/>
+ <path d="M32 47Q27 54 27 72" stroke="#ffffee" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M27 99H73L84 111Q88 121 78 121H22Q12 121 16 111ZM35 16H65V23Q76 24 84 33Q92 41 80 41H20Q8 41 16 33Q24 24 35 23Z" fill="url(#mc-brass)" stroke="#6f3924" stroke-width="2"/>
+ <path d="M17 37H83M25 101H75M20 114H80" stroke="#763819" stroke-width="4"/><path d="M17 35H83M24 99H76M19 112H81" stroke="#ffe8a2" stroke-width="2"/>
+ <path d="M50 47Q53 66 70 70Q53 73 50 94Q47 73 30 70Q47 66 50 47" fill="#fffee1"/>
+ </symbol>
+ </defs></svg>
+ <div class="mc-wire" aria-hidden="true"></div><div class="mc-wire mc-other" aria-hidden="true"></div>
+ <div class="mc-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+ <div class="mc-head">
+  <div class="ornament">护牙挑战 <span id="count">0 / 3</span></div>
+  <h2>点亮<span>微笑</span>剧场</h2>
+  <p class="tip" aria-live="polite">拖动牙刷给小牙洗个澡，点亮三盏灯！</p>
+ </div>
+ <div class="mc-show">
+  <div class="mc-wood" aria-hidden="true"><span></span></div>
+  <div class="model-wrap">
+   <div id="molar"></div>
+   <img class="mc-guide" src="assets/c1.webp?v=650d5b1ea18f80b6" aria-hidden="true" alt="">
+   <div class="mc-orbits" aria-hidden="true"></div>
+   <button class="mc-brush" aria-label="拖到牙齿上刷一刷，或点击清洁下一面">
+    <svg viewBox="0 0 135 420" aria-hidden="true">
+     <defs>
+      <linearGradient id="mc-paste"><stop stop-color="#009ca0"/><stop offset=".29" stop-color="#7ff8df"/><stop offset=".5" stop-color="#f5fffc"/><stop offset=".78" stop-color="#afefff"/><stop offset="1" stop-color="#279bce"/></linearGradient>
+      <pattern id="mc-bristles" width="63" height="10" patternUnits="userSpaceOnUse"><rect x="0" y=".3" width="62" height="9.4" fill="url(#mc-milk)" rx="4"/></pattern>
+     </defs>
+     <path d="M47 23Q44 13 65 13L91 13V117H49Q40 112 45 102Z" fill="#648ba9"/>
+     <rect width="62" height="108" y="10" rx="12" fill="url(#mc-bristles)" transform="translate(36 0)"/>
+     <path d="M36 16Q26 28 21 22C11 12 9 5 10 3C-12 39 25 52 10 77Q2 104 38 112Q27 93 42 74Q56 50 36 16" fill="url(#mc-paste)"/>
+     <path d="M16 29Q29 50 22 64T25 96" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" opacity=".86"/>
+     <path d="M82 24Q81 1 101 5Q116 6 116 24L111 105Q104 163 111 223L80 223Q86 147 82 113Z" fill="url(#mc-teal)"/>
+     <path d="M76 186Q76 166 95 166Q115 166 118 185Q136 288 124 381Q119 414 94 414Q65 414 63 380Q55 284 76 186" fill="url(#mc-brass)" stroke="#ffec9f" stroke-width="2"/>
+     <rect x="75" y="169" width="41" height="18" rx="9" fill="url(#mc-teal)"/>
+     <rect x="73" y="205" width="44" height="89" rx="22" fill="#b7621b"/><rect x="74" y="208" width="42" height="86" rx="21" fill="url(#mc-teal)"/>
+     <use href="#daisy" width="51" height="51" x="70" y="208"/>
+     <g stroke="#b86d2c" stroke-width="6" opacity=".5" stroke-linecap="round"><path d="M78 335H113M76 348H114M76 361H114"/></g>
+    </svg>
+   </button>
+   <div class="mc-invite" aria-hidden="true">拖我刷一刷<svg viewBox="0 0 64 42"><path d="M61 7Q6 -8 13 37M2 27L13 38L25 25"/></svg></div>
+  </div>
+  <div class="cheer"></div>
+ </div>
+ <div class="mc-foot">
+  <div class="lamps" id="surfaces">
+   <div class="lamp l0"><button data-face="0"><svg aria-hidden="true" viewBox="0 0 100 125"><use href="#mc-lantern"/></svg><span>外侧</span></button></div>
+   <div class="lamp l1"><button data-face="1"><svg aria-hidden="true" viewBox="0 0 100 125"><use href="#mc-lantern"/></svg><span>内侧</span></button></div>
+   <div class="lamp l2"><button data-face="2"><svg aria-hidden="true" viewBox="0 0 100 125"><use href="#mc-lantern"/></svg><span>咬合面</span></button></div>
+  </div>
+  <p class="mc-help">拖动小牙旋转，或直接点灯选面</p>
+  <div class="finish"><button class="primary" id="takePhoto" data-local="7"><svg viewBox="0 0 26 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h4l2-3h8l2 3h4q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z"/><circle cx="13" cy="13" r="4.6"/></svg>拍张合影</button><button class="soft" id="winGift" data-local="4" data-unbox>打开礼盒</button><button class="again">再玩一次</button></div>
+ </div>
+</section>
+
+<section id="shop" class="scene light" aria-label="微笑剧场礼盒">
+ <div class="shop-inner inner">
+  <div id="boxStage"></div>
+  <div class="shop-copy"><div class="kicker">森林探险系列</div><h2>微笑剧场礼盒</h2><p id="boxTip">壮牙牙把整座剧场装进了礼盒。<br>打开看看，藏着哪四件护牙宝贝？</p>
+  <button class="primary" id="unbox">打开礼盒 <svg><use href="#arr"/></svg></button>
+  <div class="shop-links"><button data-local="5" class="linkbtn">去森林寻宝 <svg><use href="#arr"/></svg></button><button class="linkbtn" data-local="7">微笑相机 <svg><use href="#arr"/></svg></button></div></div>
+ </div>
+</section>
+<section id="trail" class="scene dark" aria-label="森林寻宝">
+ <div class="tr-land">
+  <div class="tr-glow" aria-hidden="true"></div>
+  <div class="tr-sites"></div>
+ </div>
+ <h2 class="tr-moon-title"><svg aria-hidden="true" viewBox="0 0 48 40"><path d="M1 19C11 18 22 22 30 31Q14 26 1 19M10 6Q33 9 35 23Q16 20 10 6" fill="url(#honey)"/><use href="#star" width="14" height="14" x="34" y="0"/></svg><span>森林寻宝</span><svg aria-hidden="true" viewBox="0 0 48 40"><path d="M1 19C11 18 22 22 30 31Q14 26 1 19M10 6Q33 9 35 23Q16 20 10 6" fill="url(#honey)"/><use href="#star" width="14" height="14" x="34" y="0"/></svg></h2>
+ <div class="tr-tools">
+  <button class="tr-pass" type="button" aria-haspopup="dialog">
+   <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2h16a2 2 0 012 2v20H8q-3 0-3 3V5q0-3 3-3ZM5 27q0 3 3 3h18m-2-6v6"/><circle cx="15.5" cy="12.5" r="6"/><path d="M10 12.5h11m-5.5-6q-5 6 0 12 5-6 0-12"/></svg>
+   <span>探险护照</span><b>0 / 5</b>
+  </button>
+  <button class="tr-shop" type="button" aria-haspopup="dialog">
+   <svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1"><path d="M12 6V4q0-2 2-2h4q2 0 2 2v2M5 16Q3 6 16 6t11 10v10q0 4-4 4H9q-4 0-4-4ZM5 17H3q-2 0-2 2v6h4m22-8h2q2 0 2 2v6h-4M11 20h10q2 0 2 2v4H9v-4q0-2 2-2Zm-5-8 10 5 10-5M16 15v3"/></svg>
+   宝藏背包
+  </button>
+ </div>
+</section>
+
+<section id="gacha" class="scene light" aria-label="精灵扭蛋机">
+  <div class="ga-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ga-floor" aria-hidden="true"></div>
+  <div class="ga-stage">
+    <div class="ga-intro">
+      <div class="ga-rubric">YAYA　✦　TOY CLUB</div>
+      <h2>森林<span>扭蛋机</span></h2>
+      <p>转动旋钮，看看谁会滚出来！</p>
+    </div>
+    <div class="ga-cabinet">
+      <div class="ga-globe"><div class="ga-fill" aria-hidden="true"></div><div class="ga-glass" aria-hidden="true"></div></div>
+      <svg class="ga-frame" viewBox="0 0 600 800" aria-hidden="true">
+        <defs>
+          <linearGradient id="gaMint">
+            <stop stop-color="#1e8f87"/><stop offset=".034" stop-color="#64e0ce"/><stop offset=".09" stop-color="#d5fff0"/><stop offset=".17" stop-color="#88ead5"/><stop offset=".48" stop-color="#52d0b9"/><stop offset=".79" stop-color="#35ad9f"/><stop offset=".94" stop-color="#19837e"/><stop offset=".986" stop-color="#48b9a2"/><stop offset="1" stop-color="#0a6e6e"/>
+          </linearGradient>
+          <linearGradient id="gaGold">
+            <stop stop-color="#b35b27"/><stop offset=".038" stop-color="#eda04b"/><stop offset=".124" stop-color="#fff9ce"/><stop offset=".22" stop-color="#ffb755"/><stop offset=".38" stop-color="#fff7b9"/><stop offset=".49" stop-color="#ffe78c"/><stop offset=".67" stop-color="#ebb14d"/><stop offset=".78" stop-color="#fff1a6"/><stop offset=".93" stop-color="#d88129"/><stop offset=".99" stop-color="#ffc466"/><stop offset="1" stop-color="#be5c13"/>
+          </linearGradient>
+          <linearGradient id="gaPearl">
+            <stop stop-color="#dd9868"/><stop offset=".045" stop-color="#ffe7be"/><stop offset=".12" stop-color="#fffef1"/><stop offset=".46" stop-color="#fff8dd"/><stop offset=".81" stop-color="#ffebc3"/><stop offset=".945" stop-color="#ecbc8e"/><stop offset="1" stop-color="#ffd9a4"/>
+          </linearGradient>
+          <linearGradient id="gaDark" x2="0" y2="1">
+            <stop stop-color="#933514" stop-opacity=".29"/><stop offset=".15" stop-color="#ffffff" stop-opacity="0"/><stop offset=".73" stop-color="#fffaf0" stop-opacity="0"/><stop offset="1" stop-color="#935b32" stop-opacity=".31"/>
+          </linearGradient>
+          <radialGradient id="gaCap" cx=".33" cy=".2" r=".73"><stop stop-color="#d4fff0"/><stop offset=".26" stop-color="#8eecd3"/><stop offset=".67" stop-color="#47d4bc"/><stop offset=".9" stop-color="#27b3a0"/><stop offset=".983" stop-color="#21897e"/><stop offset="1" stop-color="#2fb39b"/></radialGradient>
+          <radialGradient id="gaStar" cx=".31" cy=".16" r=".85"><stop stop-color="#fffef5"/><stop offset=".33" stop-color="#fff58a"/><stop offset=".75" stop-color="#ffcd4e"/><stop offset=".94" stop-color="#f5912e"/><stop offset="1" stop-color="#dc7225"/></radialGradient>
+          <radialGradient id="gaBulb" cx=".29" cy=".25" r=".77"><stop stop-color="#fff"/><stop offset=".44" stop-color="#fff8c3"/><stop offset=".85" stop-color="#ffd064"/><stop offset="1" stop-color="#d67c34"/></radialGradient>
+          <path id="gaFoot" d="M68 696Q59 696 56 721L54 736Q54 773 298 775Q546 775 546 736L544 721Q543 696 528 696Z"/>
+          <path id="gaBase" d="M118 458L481 458L528 706Q520 734 299 738Q80 734 72 706Z"/>
+          <path id="gaTop" d="M108 152Q114 82 216 67Q300 54 384 67Q487 82 492 152Q306 128 108 152Z"/>
+          <path id="gaRing" d="M101 145Q283 117 499 145Q509 148 509 164L507 174Q499 179 487 176Q314 151 113 176Q93 179 92 170L92 158Q92 149 101 145Z"/>
+          <path id="gaTrim" d="M91 455Q300 493 509 455L513 485Q510 500 304 510Q84 502 87 485Z"/>
+          <path id="gaWing" d="M220 413Q178 405 139 385C118 375 118 416 146 429C126 432 151 460 170 460Q170 482 218 491Z"/>
+          <g id="gaLight"><circle r="11" cy="2" fill="#875727" opacity=".5"/><circle r="10.5" fill="url(#gaGold)"/><circle r="8.8" fill="url(#gaBulb)"/><circle cx="-3" cy="-3" r="2" fill="white"/></g>
+        </defs>
+        <g>
+          <ellipse cx="300" cy="746" rx="236" ry="42" fill="#9b552c" opacity=".25"/>
+          <use href="#gaFoot" fill="#8e552b" y="2"/><use href="#gaFoot" fill="url(#gaGold)"/>
+          <use href="#gaFoot" fill="url(#gaMint)" y="-11"/>
+          <path d="M61 731C61 765 539 765 539 731" stroke="#d3fff4" stroke-opacity=".51" fill="none" stroke-width="4"/>
+          <use href="#gaBase" fill="url(#gaPearl)"/><use href="#gaBase" fill="url(#gaDark)"/>
+          <path d="M86 692Q89 712 300 714Q512 712 515 692" stroke="#f1b051" stroke-width="3" fill="none"/>
+          <path d="M105 507Q177 552 300 550Q423 552 495 507L489 482H112Z" fill="#bd7e46" opacity=".23"/>
+          <path d="M105 500Q177 538 300 538Q423 538 495 500L489 481H112Z" fill="url(#gaMint)"/>
+          <use href="#gaTrim" fill="#137b78" y="5"/><use href="#gaTrim" fill="url(#gaGold)"/>
+          <use href="#gaTrim" fill="url(#gaMint)" y="-10"/>
+          <path d="M89 447Q289 486 511 447" fill="none" stroke="#c4fff2" stroke-width="6" stroke-linecap="round"/>
+          <path d="M87 447Q299 484 512 447" fill="none" stroke="url(#gaGold)" stroke-width="9" stroke-linecap="round" transform="translate(0 -6)"/>
+          <use href="#gaTop" fill="url(#gaCap)"/>
+          <path d="M146 112Q169 81 231 77" stroke="#fff" opacity=".6" stroke-linecap="round" stroke-width="10" fill="none"/>
+          <use href="#gaRing" y="5" fill="#368b7a"/><use href="#gaRing" y="-2" fill="url(#gaGold)"/><use href="#gaRing" y="-12" fill="url(#gaPearl)"/>
+          <g class="ga-bulbs">
+            <use href="#gaLight" x="117" y="146"/><use href="#gaLight" x="154" y="142"/><use href="#gaLight" x="191" y="138"/><use href="#gaLight" x="227" y="136"/>
+            <use href="#gaLight" x="373" y="136"/><use href="#gaLight" x="409" y="138"/><use href="#gaLight" x="446" y="142"/><use href="#gaLight" x="483" y="146"/>
+          </g>
+          <g transform="translate(300 99)">
+            <path d="M-19 -46Q0 -88 19 -46L29 -26L60 -23Q92 -19 68 8L47 27L52 54Q57 88 22 69L0 57L-22 69Q-57 88 -52 54L-47 27L-68 8Q-92 -19 -60 -23L-29 -26Z" fill="#a25f25" opacity=".5" transform="translate(1 6)"/>
+            <path d="M-19 -46Q0 -88 19 -46L29 -26L60 -23Q92 -19 68 8L47 27L52 54Q57 88 22 69L0 57L-22 69Q-57 88 -52 54L-47 27L-68 8Q-92 -19 -60 -23L-29 -26Z" fill="url(#gaStar)" stroke="#f9b944" stroke-width="3"/>
+            <path d="M-9 -48Q-2 -61 4 -56M-59 -12L-42 -14" stroke="white" stroke-width="8" fill="none" stroke-linecap="round" opacity=".89"/>
+            <g fill="#693729"><ellipse cx="-20" cy="9" rx="5.3" ry="9"/><ellipse cx="20" cy="9" rx="5.3" ry="9"/></g>
+            <path d="M-9 19Q0 31 9 19" stroke="#633325" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="-34" cy="20" rx="10" ry="5" fill="#ff9572"/><ellipse cx="34" cy="20" rx="10" ry="5" fill="#ff9572"/>
+          </g>
+          <g transform="translate(0 6)">
+            <use href="#gaWing" fill="url(#gaPearl)" stroke="#d99149" stroke-width="3"/>
+            <use href="#gaWing" fill="url(#gaPearl)" stroke="#d99149" stroke-width="3" transform="translate(600) scale(-1 1)"/>
+            <rect x="181" y="404" width="238" height="92" rx="45" fill="#9b5639" opacity=".5"/>
+            <rect x="181" y="398" width="238" height="92" rx="45" fill="url(#gaGold)"/>
+            <rect x="188" y="404" width="224" height="78" rx="41" fill="#1f7970"/>
+            <rect x="189" y="408" width="222" height="73" rx="37" fill="#ff786b"/>
+            <path d="M204 428Q209 415 224 415H361" stroke="#fff5d0" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none"/>
+            <text x="300" y="462" fill="#aa4438" font-family="Wonder,sans-serif" font-size="46" text-anchor="middle">牙牙精灵</text>
+            <text x="300" y="458" fill="#fffde1" font-family="Wonder,sans-serif" font-size="46" text-anchor="middle">牙牙精灵</text>
+          </g>
+        </g>
+      </svg>
+      <button type="button" class="ga-knob" aria-label="转动扭蛋机旋钮"><span><b>★</b></span></button>
+      <div class="ga-outlet" aria-hidden="true"><span>OPEN</span></div>
+      <button type="button" aria-label="查看森林探险盲盒" class="ga-product"><img src="assets/v10.webp?v=03f150592c4e2f10" alt="森林探险系列盲盒"></button>
+      <div class="ga-loose" aria-hidden="true"></div>
+    </div>
+    <div class="ga-result"><div class="ga-winner"></div><div><small>✦　抽到了　✦</small><strong></strong><p></p></div></div>
+    <div class="ga-actions">
+      <button type="button" class="ga-spin"><span>扭一扭</span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M29 19a11 11 0 1 1-5-10M29 6v9h-9" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ga-link">看看盲盒 ↗</button>
+    </div>
+    <div class="ga-shelf">
+      <div class="ga-count" role="status" aria-live="polite">手办收藏　0 / 5</div>
+      <div class="ga-toys"></div>
+    </div>
+    <div class="ga-show" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="scene dark" id="studio" aria-label="微笑魔法相机" data-mode="idle" data-look="0">
+ <div class="vf-aura"></div>
+ <div class="vf-desk inner">
+  <div class="vf-mirror">
+   <div class="vf-rim">
+    <div class="vf-crop">
+      <div class="vf-demo"><img class="vf-mei" src="assets/c2.webp?v=b4665f41da9103c0" alt="美牙牙拿着相机"></div>
+      <video id="vf-feed" muted playsinline disablepictureinpicture hidden aria-label="仅本机可见的镜像预览"></video>
+      <canvas id="vf-fx" width="960" height="960" aria-label="把手指或鼠标当作星光画笔"></canvas>
+      <span class="vf-status">特效预览</span>
+      <div class="vf-timer" hidden></div>
+      <div class="vf-proof" hidden></div>
+      <div class="vf-energy"><i></i></div>
+    </div>
+   </div>
+   <div class="vf-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <button class="vf-off" hidden aria-label="关闭相机" title="关闭相机">×</button>
+   <div class="vf-hint" aria-live="polite">在画面里划一划，画出一颗流星</div>
+  </div>
+  <div class="vf-info">
+    <div class="vf-before"><svg><use href="#star"/></svg> 美牙牙的 <svg><use href="#star"/></svg></div>
+    <h2>微笑魔法相机</h2>
+    <p class="vf-lead">露齿笑一笑，让星光从牙尖跳到脸颊。</p>
+    <div class="vf-looks" role="group" aria-label="选择镜头特效">
+      <button aria-pressed="true"><i><svg viewBox="0 0 64 64"><g fill="#fff8b2"><use href="#star" x="6" y="10" width="42" height="42"/><use href="#star" x="34" y="3" width="22" height="22"/><use href="#star" x="35" y="35" width="23" height="23"/></g></svg></i>星光</button>
+      <button aria-pressed="false"><i><svg><use href="#daisy"/></svg></i>花园</button>
+      <button aria-pressed="false"><i><svg viewBox="0 0 64 64" stroke-linecap="round" stroke-width="5.5" fill="none"><path d="M7 36Q18 8 32 20T57 12" stroke="#afefff"/><path d="M7 45Q18 17 32 29T57 21" stroke="#c3a7ff"/><path d="M7 54Q18 26 32 38T57 30" stroke="#ffccf2"/></svg></i>极光</button>
+    </div>
+    <div class="vf-gestures" aria-label="镜头内的手势">
+     <div data-move="open"><svg viewBox="0 0 48 48"><path d="M20 43C13 41 10 33 5 25Q3 19 9 21L15 27 10 11Q11 6 15 9L20 22 18 6Q20 1 23 6L25 20 27 5Q30 2 32 6L31 22 36 12Q42 9 41 15L37 34Q34 46 20 43Z"/><path d="M15 27q8-2 11 6"/></svg><span>张掌<b>换特效</b></span></div>
+     <div data-move="point"><svg viewBox="0 0 48 48"><path d="M21 43Q13 40 7 28Q6 23 11 24L17 29 16 9Q19 3 22 9L23 22Q27 17 30 22Q33 20 36 24Q42 21 40 32Q39 45 21 43Z"/><path d="M32 4v11M26 9h12M40 15v5M38 17h5"/></svg><span>食指<b>画星河</b></span></div>
+     <div data-move="peace"><svg viewBox="0 0 48 48"><path d="M22 44Q13 42 11 32Q9 22 15 23L8 8Q8 3 13 5L23 21 31 5Q36 2 36 9L31 21Q36 18 37 23Q43 23 39 33Q36 45 22 44Z"/><path d="M15 23Q29 21 27 28Q27 30 20 30M31 21Q24 32 32 31L37 23"/></svg><span>比 V<b>倒数拍照</b></span></div>
+    </div>
+    <div class="vf-album" hidden>
+     <div class="vf-friends" role="group" aria-label="选一位精灵一起合影"></div>
+     <p>和 <b>美牙牙</b> 一起，把笑容带回家</p>
+    </div>
+    <div class="vf-controls">
+      <button class="primary vf-open"><svg viewBox="0 0 26 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h4l2-3h8l2 3h4q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z"/><circle cx="13" cy="13" r="4.6"/></g></svg>打开相机</button>
+      <button class="vf-secondary vf-hold">免相机体验</button>
+      <button class="primary vf-shot" hidden>拍一张合影</button>
+      <button class="vf-secondary vf-cancel" hidden>取消</button>
+      <button class="primary vf-save" hidden>保存明信片</button>
+      <button class="vf-secondary vf-puzzle" hidden>用合影玩拼图</button>
+    </div>
+    <div class="vf-note">只在本机处理，不录音。比 V 后倒数 3 秒拍照。</div>
+    <button class="vf-back" hidden>再拍一次</button>
+    <button class="vf-return">回寻宝地图 <svg><use href="#arr"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<section id="posters" class="scene dark" aria-label="江城画廊">
+ <div class="ex-sky"></div><div class="ex-beams"></div>
+ <div class="ex-head"><div class="kicker">牙牙探险队 · 武汉站</div><h2>江城奇遇画廊</h2></div>
+ <div class="ex-turn">
+  <div class="ex-stage" aria-label="左右拖动切换海报"></div>
+  <button class="ex-prev" aria-label="上一张"><svg><use href="#arr"/></svg></button><button class="ex-next" aria-label="下一张"><svg><use href="#arr"/></svg></button>
+ </div>
+ <div class="ex-foot"><div id="ex-title" aria-live="polite"></div><div id="ex-dots"></div><button class="linkbtn" data-local="9">寄一张武汉明信片 <svg><use href="#arr"/></svg></button></div>
+</section>
+<section id="postcard" class="scene light" aria-label="微笑邮局">
+ <div class="pc-title"><div class="kicker">武汉 · 牙牙精灵</div><h2>微笑邮局</h2></div>
+ <div class="pc-desk">
+  <div class="pc-pile">
+   <div class="pc-tape"></div>
+   <div class="pc-print"><canvas width="1680" height="1120" aria-label="武汉明信片，拖动贴纸调整位置"></canvas></div>
+   <div class="pc-extras">
+    <div class="pc-paper" aria-label="选择明信片底图"><button>江城春日</button><button>武汉漫游</button><button>林间来信</button></div>
+    <label>署名<input id="pc-name" maxlength="8" placeholder="小小探险家" autocomplete="off"></label>
+   </div>
+  </div>
+  <div class="pc-stickers">
+   <div class="pc-binding"></div>
+   <div class="pc-head"><b>精灵贴纸簿</b><span>5 组 · 40 枚</span></div>
+   <div class="pc-tabs"></div>
+   <div class="pc-tray"></div>
+   <div class="pc-line">点一枚贴上去，再拖到喜欢的位置</div>
+   <div class="pc-actions"><button class="pc-undo">撤销</button><button class="pc-clear">清空</button><button class="pc-save primary">保存明信片 <svg><use href="#arr"/></svg></button></div>
+  </div>
+ </div>
+</section>
+
+<section id="bedtime" class="scene dark" aria-label="晚安精灵">
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="nt-cool" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".65 0 0 0 .01  0 .72 0 0 .02  0 0 .88 0 .04  0 0 0 1 0"/>
+  </filter>
+  <clipPath id="nt-lamp" clipPathUnits="objectBoundingBox"><path transform="scale(.0021978022)" d="M134 364Q134 352 158 346Q155 334 155 320Q136 323 140 298Q144 272 167 256C147 244 131 233 133 182Q136 125 167 91Q188 70 209 103C218 120 236 119 246 102Q268 70 288 92C308 114 322 159 321 195Q322 235 287 255Q311 272 315 300Q318 321 300 320L296 346Q320 352 320 363L320 395C318 428 138 429 135 396Z"/></clipPath>
+  <clipPath id="nt-toys" clipPathUnits="objectBoundingBox"><path transform="scale(.0021978022 .002930403)" d="M130 215C91 200 104 144 114 122Q128 95 152 123L173 124Q195 95 209 122L216 152Q229 151 229 173Q228 188 215 187Q209 206 193 210L194 217Q213 219 229 248Q233 265 216 255L205 248Q223 268 207 281Q186 288 178 278L150 278Q142 289 129 286Q110 280 122 254L124 248Q99 271 95 254Q97 234 130 215ZM253 132Q270 94 289 121Q298 113 312 120Q336 91 347 143Q358 196 336 210Q357 231 344 254L333 259L334 269L325 267Q317 300 295 280L267 277Q232 291 236 263Q241 251 258 255L257 247Q228 241 263 207Q224 184 253 132Z"/></clipPath>
+  <clipPath id="nt-cover" clipPathUnits="objectBoundingBox"><path transform="scale(.0021978022 .002930403)" d="M18 86L157 72L159 75L174 76L172 247L28 261L17 256Z"/></clipPath>
+  <clipPath id="nt-open" clipPathUnits="objectBoundingBox"><path transform="scale(.0021978022 .002930403)" d="M183 112Q184 106 191 108Q284 103 311 111Q356 101 439 109L447 251L178 253Z"/></clipPath>
+  <linearGradient id="ntGold" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#fffcea"/><stop offset=".38" stop-color="#ffe999"/><stop offset=".65" stop-color="#ffb62c"/><stop offset=".92" stop-color="#e78621"/><stop offset="1" stop-color="#fff38d"/></linearGradient>
+  <symbol id="ntStar" viewBox="0 0 100 100"><path d="M44 9Q50 -1 56 9L67 30L91 34Q102 37 94 45L77 62L81 86Q82 96 72 91L50 80L28 91Q18 96 19 86L23 62L6 45Q-2 37 9 34L33 30Z" fill="url(#ntGold)" stroke="#fff3be" stroke-width="2.5"/><path d="M13 40L38 36L49 15L42 41L11 42" fill="#fff"/></symbol>
+ </defs></svg>
+ <div class="nt-forest"></div>
+ <canvas class="nt-sky" aria-hidden="true"></canvas>
+ <div class="nt-moon" aria-hidden="true"></div>
+ <div class="nt-desk" aria-hidden="true"></div>
+ <div class="nt-glow"></div>
+ <div class="nt-copy">
+  <div class="kicker">森林晚安曲</div>
+  <h2>晚安，精灵</h2>
+  <p class="nt-tip" aria-live="polite">拉一拉小星星，叫醒床头的夜灯。</p>
+ </div>
+ <button type="button" class="nt-pull" aria-label="拉动星星开关" aria-pressed="false"><span><i></i><svg aria-hidden="true"><use href="#ntStar"/></svg></span></button>
+ <div class="nt-const" hidden>
+  <svg class="nt-lines" viewBox="0 0 220 220" aria-hidden="true">
+   <path d="M110 45C60 0 3 46 30 109 C42 132 45 181 64 191 C88 205 88 132 110 132 C132 132 132 205 156 191 C175 181 178 132 190 109 C217 46 160 0 110 45Z"/>
+   <path d="M66 94Q80 77 91 94M129 94Q141 77 154 94M101 103Q110 115 119 103"/>
+  </svg>
+ </div>
+ <div class="nt-tableau">
+  <button type="button" class="nt-toys" aria-label="看看队长和美牙牙的毛绒玩偶" data-nt-item="12"><span><img src="assets/v12.webp?v=b5e436bd0139e0ae" alt="牙牙队长和美牙牙毛绒玩偶"></span></button>
+  <button type="button" class="nt-books" aria-label="翻看森林护牙大冒险绘本" data-nt-item="18"><span class="nt-cover"><img src="assets/v18.webp?v=accd1f19547c26a7" alt="森林护牙大冒险"></span><span class="nt-open"><img src="assets/v18.webp?v=accd1f19547c26a7" alt="绘本内页"></span></button>
+  <button type="button" class="nt-light" aria-label="点亮牙牙队长小夜灯" aria-pressed="false"><span><img src="assets/v17.webp?v=7fea745dd0944a38" alt="牙牙队长夜灯"><img src="assets/v16.webp?v=eaaf4aad31f31bc7" alt=""></span></button>
+ </div>
+ <div class="nt-controls">
+  <button type="button" class="nt-switch" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 A9 9 0 1 0 17 4 M12 2V12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>点亮夜灯</span></button>
+  <button type="button" class="nt-look" data-nt-item="16">看夜灯细节 <span aria-hidden="true">↗</span></button>
+ </div>
+</section>
+
+<section id="family" class="scene dark" aria-label="森林绘本馆">
+ <div class="fy-wood" aria-hidden="true"></div>
+ <div class="fy-library inner">
+  <div class="fy-stage">
+    <div class="fy-ground"></div>
+    <div class="fy-volumes"></div>
+    <img class="fy-friend" alt="抱着笔记本的乖牙牙" src="assets/c4.webp?v=cdfad65dfd241d96">
+  </div>
+  <div class="fy-desk">
+   <div class="fy-rubric"><svg><use href="#daisy"/></svg>亲子共读<svg><use href="#daisy"/></svg></div>
+   <h2>森林绘本馆</h2>
+   <div class="fy-covers" role="group" aria-label="选择绘本"></div>
+   <div class="fy-copy" aria-live="polite">
+    <div class="fy-title"><h3></h3><span></span></div>
+    <p></p>
+   </div>
+   <div class="fy-actions">
+    <button class="primary" id="fy-read"><span>开始共读</span><svg><use href="#arr"/></svg></button>
+    <button class="fy-link" id="fy-cards">互动图卡</button>
+   </div>
+  </div>
+ </div>
+ <button class="fy-ticket" data-local="12">领取纪念票 <svg><use href="#arr"/></svg></button>
+ <div class="lesson-inner inner" hidden>
+ <div class="kicker">亲子科普专区</div><h2>和精灵一起读</h2>
+ <div id="book"><div class="page-l"><img id="reader" alt=""></div><div class="page-r"><div id="pageNo"></div><h3 id="pageTitle"></h3><p id="pageCopy"></p><button class="linkbtn" id="pageAction"></button></div><div class="leaf-page"></div>
+ <button id="bookPrev" aria-label="上一页"><svg><use href="#arr"/></svg></button><button id="bookNext" aria-label="下一页"><svg><use href="#arr"/></svg></button>
+ </div>
+ <div id="bookDots"></div>
+ <div class="fy-cardlinks"><button class="fy-back">返回绘本馆</button><button class="fy-flip">翻阅图卡</button></div>
+ </div>
+</section>
+<section id="souvenir" class="scene dark" aria-label="成长纪念票">
+ <div class="ticket-inner inner"><div class="kicker">我的护牙成长记录</div><h2>专属护牙纪念票</h2>
+  <div id="ticketStage"></div><p id="ticketTip" aria-live="polite"></p>
+  <div class="ticket-tools"><button class="soft" id="flipTicket">翻看七天卡</button><button class="primary" id="saveTicket">保存纪念票</button><button class="soft" id="printTicket">打印</button></div>
+ <button class="linkbtn ticket-return" data-go="0">回到森林入口 <svg><use href="#arr"/></svg></button></div>
+</section>
+</main>
+<dialog id="treasures" aria-labelledby="tb-title">
+ <button class="x" type="button" aria-label="收起宝藏背包">×</button>
+ <div class="tb-head">
+  <div class="tb-heading">
+   <svg class="tb-pack" viewBox="0 0 90 96" aria-hidden="true">
+    <defs>
+     <linearGradient id="tb-cloth" x2=".4" y2="1"><stop stop-color="#ffef9e"/><stop offset=".54" stop-color="#f9ad42"/><stop offset="1" stop-color="#dd7237"/></linearGradient>
+     <linearGradient id="tb-flap" x2="0" y2="1"><stop stop-color="#8edd93"/><stop offset="1" stop-color="#0e8664"/></linearGradient>
+    </defs>
+    <g stroke="#6f3d22" stroke-width="3" stroke-linejoin="round">
+     <path d="M31 21C26 1 64 1 59 21" fill="none" stroke="#f5b24c" stroke-width="7"/>
+     <rect x="3" y="45" width="84" height="36" rx="10" fill="#d57739"/>
+     <rect x="11" y="16" width="68" height="73" rx="17" fill="url(#tb-cloth)"/>
+     <path d="M10 32Q10 15 31 15H59Q80 15 80 32V43Q45 63 10 43Z" fill="url(#tb-flap)"/>
+     <path d="M15 39Q45 56 75 39" stroke="#fff4bf" stroke-dasharray="4 3" stroke-width="1.5" fill="none"/>
+     <rect x="23" y="55" width="44" height="26" rx="9" fill="#ffd371"/>
+     <path d="M26 63H64M55 63V70" fill="none" stroke-linecap="round"/>
+     <path d="M45 29L50 39L61 41L53 49L54 60L45 55L35 60L37 49L29 41L40 39Z" fill="#ffeb89"/>
+    </g>
+   </svg>
+   <div><h2 id="tb-title">宝藏背包</h2><button class="tb-map">‹　回到寻宝地图</button></div>
+  </div>
+  <div class="mk-hunt">
+   <div class="mk-clue" aria-live="polite"><img src="assets/c0.webp?v=c2774154da1a365d" alt="益牙牙"><span></span><strong></strong><button name="hint" type="button">给个提示</button></div>
+  </div>
+ </div>
+ <div class="tb-tabs" role="group" aria-label="按地点看宝贝"></div>
+ <div class="tb-paper">
+  <div class="tb-story" hidden><img alt=""><div><h3></h3><p></p></div></div>
+  <div id="wares" aria-label="背包里的宝贝"></div>
+ </div>
+ <div class="mk-pass" aria-label="文创游乐场">
+  <button data-game="5"><img src="assets/c1.webp?v=650d5b1ea18f80b6" alt=""><span><small>01　立体试玩</small>翻转沙漏</span><svg><use href="#arr"/></svg></button>
+  <button data-game="22"><img src="assets/c3.webp?v=ca90bfc91d9f8e44" alt=""><span><small>02　九宫拼图</small>找回合影</span><svg><use href="#arr"/></svg></button>
+  <button data-game="25"><img src="assets/c2.webp?v=b4665f41da9103c0" alt=""><span><small>03　自由创作</small>冰箱贴小剧场</span><svg><use href="#arr"/></svg></button>
+ </div>
+ <button class="tb-gallery" data-local="8">打开江城画廊 <svg><use href="#arr"/></svg></button>
+</dialog>
+
+<dialog id="contents"><button class="x" aria-label="关闭">×</button><div class="hub-title"><svg><use href="#daisy"/></svg><h2>剧场目录</h2><svg><use href="#daisy"/></svg></div><div id="navlist"></div><div id="playNow" aria-label="直接开玩"></div><button class="tourBtn" id="tourBtn">▷　自动导览</button><div class="menu-tools"><button id="full">全屏观看</button><button id="motion">减少动效</button></div></dialog>
+
+<dialog id="detail" aria-labelledby="piece-name">
+ <button class="x" aria-label="关闭商品详情">×</button>
+ <div class="ds-table">
+  <div class="ds-sky" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+  <div id="detailPic"><div class="ds-base"></div><div class="ds-art"><img alt=""></div></div>
+  <div id="liveGoods"></div>
+  <button id="original" type="button" aria-pressed="false"></button>
+  <small class="ds-gesture"></small>
+ </div>
+ <div class="detail-info">
+   <div class="ds-content">
+    <div class="kicker"></div>
+    <h3 id="piece-name"></h3>
+    <p></p>
+   </div>
+   <div class="ds-actions">
+    <button id="handleItem" hidden></button><button id="tryItem" hidden></button>
+   </div>
+   <div class="stepper"><button aria-label="上一件"><svg><use href="#arr"/></svg></button><span></span><button aria-label="下一件"><svg><use href="#arr"/></svg></button></div>
+ </div>
+</dialog>
+
+<button id="tourStop" hidden aria-label="退出自动导览">退出导览 <i></i></button>
+<div class="toast" role="status"></div>
+<script src="js/pictures.js?v=1666b0fee08566e8"></script><script src="js/three.min.js?v=170c6789f43217c9"></script><script src="js/tooth.js?v=44fa8ac7f8839002"></script><script src="js/box.js?v=c0058951a7c112b5"></script><script src="js/ticket.js?v=59dbf8be00db21bf"></script><script src="js/gacha.js?v=afa957aabfe32d28"></script>
+<script src="js/night.js?v=67a478bbf1fdbe2f"></script>
+<script src="js/silhouette.js?v=99ab73ea7f536d72"></script>
+<script src="js/bazaar.js?v=ff6ff279332123fe"></script>
+<script src="js/expo.js?v=63ce4f8ec99283d3"></script>
+<script src="js/puzzle.js?v=809fffad216a9f12"></script>
+<script src="js/deck.js?v=a04ea4c3b74569c5"></script><script src="js/pairs.js?v=2f87e2a404cb472d"></script>
+<script src="js/magnets.js?v=c901abe1162f4baa"></script><script src="js/showcase.js?v=7e95385ed4642903"></script><script src="js/cabinet.js?v=e15bd6b5d83a8a6d"></script>
+<script src="js/app.js?v=a1d102bcd4722501"></script>
+<script src="js/lantern.js?v=037c943ee5fdeb4c"></script>
+<script src="js/grin.js?v=2523868efdcaf261"></script>
+<script src="js/bag.js?v=6e153254c1b32bc6"></script>
+
+<script src="js/hands.js?v=3b381a63dfcf1b3f"></script>
+<script src="js/facemagic.js?v=18d4f78ac9b465db"></script>
+<script src="js/viewfinder.js?v=185929b44fde498d"></script><script src="js/library.js?v=2311e57879ca344a"></script><script src="js/binder.js?v=88de13e0b7478923"></script><script src="js/shelf.js?v=51dab3bedc2ad2e9"></script>
+<script src="js/trail.js?v=e0ff20bf594c7fa5"></script><script src="js/inplace.js?v=4678bccac53bb72a"></script>
+</body></html>

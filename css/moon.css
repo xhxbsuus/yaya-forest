@@ -1,0 +1,185 @@
+/* 暮色森林 · 两幅地图的地标、窗光与按钮共用一套坐标。 */
+#trail{
+ --moon-map:url(../assets/dusk.webp?v=3f42c28d0783a28a);
+ --moon-size:clamp(14px,min(1.42vw,2.34svh),30px);
+ --moon-tool:clamp(14px,min(1.32vw,2.05svh),25px);
+ height:var(--vh);min-height:420px;background:#06202a;
+}
+#trail:before{
+ inset:-4%;background:var(--moon-map) center/cover;filter:blur(16px) brightness(.47);
+}
+#trail:after{
+ background:linear-gradient(#00112499,transparent 16%,transparent 78%,#001727a8),
+ radial-gradient(ellipse at 50% 45%,transparent 53%,#04172d2e 83%,#01182c61);
+}
+#trail .tr-land{
+ position:absolute;left:50%;top:50%;translate:-50% -50%;height:min(100%,78vw);width:min(100%,214svh);
+ min-width:0;max-width:none;background:var(--moon-map) center/100% 100% no-repeat;
+}
+#trail .tr-land::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(#03162e52,transparent 21%,#0a16301f 78%,#04234417);
+}
+#trail .tr-moon-title{
+ position:absolute;pointer-events:none;top:max(2.15%,15px);left:50%;translate:-50% 0;z-index:3;
+ font-size:clamp(30px,min(4.22vw,6.8svh),96px);line-height:1.15;
+ color:#fff4c9;white-space:nowrap;display:flex;align-items:center;gap:.19em;letter-spacing:.05em;
+ paint-order:stroke fill;-webkit-text-stroke:.11em #462815;
+ text-shadow:0 .055em #ffbf4d,0 .106em #a86124,0 .145em #532509,0 .19em .16em #000d;
+ filter:drop-shadow(0 2px 9px #002036b3)
+}
+#trail .tr-moon-title span{rotate:-1deg}
+#trail .tr-moon-title svg{width:.82em;height:.75em;stroke:none;color:#fff8c7;filter:drop-shadow(0 .045em #9b4b0e) drop-shadow(0 0 6px #ffa92a92)}
+#trail .tr-moon-title svg:last-child{scale:-1 1}
+#trail .tr-sites{position:absolute;inset:0}
+#trail .tr-sites .tr-site:nth-child(n){
+ --rim:#fff5c7;--edge:#b76a24;--brown:#643619;--paper:linear-gradient(#fffef3,#fff4ca 62%,#ffdf94);
+ --portrait:radial-gradient(ellipse at 50% 110%,#fff7b3,#42a68e);
+ --bead:linear-gradient(#2a9c88,#085547);
+ position:absolute;left:var(--x)!important;top:var(--y)!important;
+ width:max-content;font-size:var(--moon-size);line-height:1.1;border-radius:99em;
+}
+#trail .tr-sites .tr-site:nth-child(2){--portrait:linear-gradient(#bbe6ff,#3e8abd)}
+#trail .tr-sites .tr-site:nth-child(3){
+ --paper:linear-gradient(#ffebe3,#ffb2b8 58%,#ff858d);--edge:#bb4a4d;--rim:#fff9d2;--brown:#792239;
+ --bead:linear-gradient(#ef6383,#b6234e);--portrait:linear-gradient(#fff5ba,#ff9e8b);
+ font-size:calc(var(--moon-size)*1.13)
+}
+#trail .tr-sites .tr-site:nth-child(4){--portrait:linear-gradient(#fded9d,#d07c2b)}
+#trail .tr-sites .tr-site:nth-child(5){--portrait:linear-gradient(#a3f3ed,#398484)}
+#trail .tr-sites .tr-site.got{--bead:linear-gradient(#e7ffa7,#78dc8c);--edge:#0c6552}
+#trail .tr-sites .tr-site.got:not(:nth-child(3)){--brown:#fffbd6;--paper:linear-gradient(#269d84,#095e52)}
+#trail .tr-sites .tr-site .tr-plate{
+ display:flex;align-items:center;justify-content:center;gap:.51em;min-height:2.22em;
+ background:var(--paper);border:solid .11em var(--rim);border-radius:100px;
+ color:var(--brown);padding:.26em .66em .26em 2.58em;
+ box-shadow:inset 0 .09em #fff9,0 .13em 0 .04em var(--edge),0 .22em 0 .07em #61351e,0 .35em .5em #170c06a1;
+ transition:transform .33s var(--spring),filter .3s;transform-origin:50% 50%;
+}
+#trail .tr-sites .tr-plate i{display:flex;opacity:.74}
+#trail .tr-sites .tr-plate svg{width:.43em;height:.74em}
+#trail .tr-medal{
+ width:2.88em;aspect-ratio:1;position:absolute;left:-.52em;top:50%;translate:0 -50%;
+ background:linear-gradient(135deg,#fffbda 25%,#ffc750 51%,#fff5ae 65%,#e8932d);
+ border-radius:50%;box-shadow:0 .1em 0 #8e4f22,0 .18em .26em #3b170857;
+ transition:transform .42s var(--spring)
+}
+#trail .tr-medal>span{
+ position:absolute;inset:.13em;overflow:hidden;border-radius:inherit;background:var(--portrait);
+ box-shadow:inset 0 1px 3px #61260a8c;
+}
+#trail .tr-medal img{
+ position:absolute;width:102%;left:-1%;top:4%;height:auto;filter:drop-shadow(1px 2px 1.5px #6e3a1557);
+ transform-origin:50% 44%;animation:moonPeek 4.8s calc(-.71s * var(--j)) ease-in-out infinite;
+}
+#trail [data-station="2"] .tr-medal img{left:3%}
+#trail .tr-sites .tr-site .tr-plate b{
+ position:absolute;right:-.06em;bottom:-.04em;line-height:1.39em;width:1.57em;height:1.57em;
+ border:.09em solid #fff4c0;font-size:.72em;box-shadow:0 .08em .13em #4b211a6b;
+ background:var(--bead);color:#fffae1;font-family:system-ui,sans-serif;font-weight:850;
+}
+#trail .tr-sites .tr-site.got .tr-plate b{color:#095441}
+#trail .tr-sites .tr-site:is(:hover,:focus-visible) .tr-plate{transform:translateY(-7%) scale(1.09);filter:drop-shadow(0 0 .6em #ffe579ab)}
+#trail .tr-sites .tr-site:is(:hover,:focus-visible) .tr-medal{transform:rotate(-6deg) scale(1.11)}
+#trail .tr-sites .tr-site:active .tr-plate{transform:translateY(.21em);transition-duration:.1s}
+#trail .tr-sites .tr-site::before{
+ content:"";left:50%;right:auto;bottom:50%;translate:-50% 0;width:max(110%,14vw);height:25svh;
+}
+#trail .tr-sites .tr-site:nth-child(1)::before{height:38svh;left:24%;width:max(120%,18vw)}
+#trail .tr-sites .tr-site:nth-child(3)::before{width:max(120%,19vw);height:30svh}
+#trail .tr-sites .tr-site:nth-child(4)::before{height:21svh;width:max(114%,18vw)}
+#trail .tr-sites .tr-site:nth-child(5)::before{height:43svh;width:max(116%,19vw)}
+#trail .tr-tools{position:absolute;bottom:max(4.5%,env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:.91em;font-size:var(--moon-tool)}
+#trail .tr-tools button{
+ position:relative;translate:none;right:auto;bottom:auto;transform:none;
+ color:#fff6d4;gap:.57em;text-shadow:none;white-space:nowrap;
+ font-size:inherit;font-weight:750;line-height:1;min-height:3.15em;padding:.67em 1.26em;
+ border:solid .1em #ffd67a;box-shadow:inset 0 0 0 .13em #fffbe526,0 .17em #8a511e,0 .28em .8em #010d1adb;
+ border-radius:5em;background:linear-gradient(#236552,#0f4039);
+}
+#trail .tr-tools .tr-pass{background:linear-gradient(#fff7ca,#ffcf66 78%,#ffb134);color:#5d3114;border-color:#fff7c2;padding-right:.73em}
+#trail .tr-tools svg{width:1.42em;height:1.42em}
+#trail .tr-tools b{font:800 .88em/1.6 system-ui,sans-serif;color:#fffbdd;border-radius:9em;background:#70411d;padding:0 .65em;box-shadow:inset 0 1px 2px #361608}
+#trail .tr-tools .full{filter:drop-shadow(0 0 15px #ffc224)}
+#trail .tr-tools button:is(:hover,:focus-visible){transform:translateY(-3px) scale(1.035)}
+#trail .tr-tools button:active{transform:translateY(2px)}
+.tr-glow,.tr-lamps{position:absolute;inset:0;pointer-events:none}
+.tr-lamps{opacity:.41;transition:opacity .33s}
+.tr-lamps i{
+ position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;
+ width:8%;aspect-ratio:1;background:radial-gradient(closest-side,#ffffc1,#ffd4318c 26%,#ff822839 47%,#ff822800);
+ transition:scale .33s;animation:moonFlame 3.5s var(--lag) ease infinite alternate;
+}
+.tr-lamps i:first-child{width:12%}
+.tr-lamps.lit{opacity:.78}
+.tr-lamps.on{opacity:1}
+.tr-lamps.lit i{scale:1.24}
+.tr-lamps.on i{scale:1.59}
+.tr-fly{
+ width:var(--fly);aspect-ratio:1;position:absolute;background:#fffcef;border-radius:50%;
+ box-shadow:0 0 4px 1px #ffef6b,0 0 10px 3px #ffaa26,0 0 25px 4px #ffb51e8c;
+ animation:moonFlight var(--speed) var(--lag) ease-in-out infinite;
+}
+.tr-glint{
+ width:2.8%;aspect-ratio:1;position:absolute;top:42.5%;left:55.6%;translate:-50% -50%;
+ animation:moonSpark 4.3s ease-in-out infinite;filter:drop-shadow(0 0 6px #b5fdff);
+}
+.tr-glint:before{content:"";position:absolute;inset:0;background:white;clip-path:polygon(50% 0,57% 42%,100% 50%,57% 58%,50% 100%,43% 58%,0 50%,43% 42%)}
+@keyframes moonPeek{0%,72%,100%{transform:none}84%{transform:translateY(-3%) rotate(-6deg)}92%{transform:rotate(3deg)}}
+@keyframes moonSpark{0%,48%,100%{opacity:.05;transform:scale(.17) rotate(-40deg)}67%{opacity:.97;transform:scale(.94) rotate(19deg)}84%{opacity:.03;transform:scale(.21) rotate(95deg)}}
+@keyframes moonFlame{0%{opacity:.6;transform:scale(.92)}100%{opacity:1;transform:scale(1.12)}}
+@keyframes moonFlight{0%,100%{opacity:.12;transform:translate(1px,0)}32%{opacity:.93;transform:translate(-12px,-23px)}58%{opacity:.34;transform:translate(11px,-32px)}75%{opacity:.8;transform:translate(18px,-4px)}}
+#trailGame .tg-actions{display:flex;gap:1.6em;align-items:center}
+#trailGame .tg-actions .tg-bag{color:#106456}
+#trailGame .tg-pass-top{background:linear-gradient(#032034ad,#02231a6e),url(../assets/dusk.webp?v=3f42c28d0783a28a) center 48%/cover}
+#trailGame .tg-guide{background:linear-gradient(transparent 12%,#0b3c4c40),url(../assets/dusk.webp?v=3f42c28d0783a28a) 16% 38%/cover}
+@media(max-width:1020px) and (min-aspect-ratio:1/1){
+ #trail .tr-moon-title{left:46%;font-size:min(4.7vw,6.1svh)}
+ #trail .tr-moon-title svg{width:.64em}
+}
+@media(max-aspect-ratio:128/100) and (min-aspect-ratio:1/1){
+ #trail .tr-land{mask-image:linear-gradient(transparent,black 8% 90%,transparent)}
+}
+@media(min-aspect-ratio:215/100){
+ #trail .tr-land{mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent)}
+}
+@media(max-aspect-ratio:1/1){
+ #trail{
+  --moon-map:url(../assets/duskMobile.webp?v=2368d0569c5b27b7);
+  --moon-size:clamp(12px,min(3.67vw,1.84svh),24px);
+  --moon-tool:clamp(13px,min(3.7vw,1.93svh),24px);
+  min-height:540px;
+ }
+ #trail .tr-land{width:min(100%,76svh);height:100%;mask-image:none}
+ #trail .tr-moon-title{left:50%;top:max(63px,8.3%);font-size:clamp(29px,min(9.45vw,4.84svh),63px)}
+ #trail .tr-moon-title svg{width:.84em}
+ #trail .tr-sites .tr-site:nth-child(n){left:var(--px)!important;top:var(--py)!important}
+ #trail .tr-sites .tr-site:nth-child(n)::before{height:min(14svh,36vw);width:max(102%,26vw);left:50%}
+ #trail .tr-sites .tr-site:nth-child(3)::before{height:18svh;width:max(120%,35vw)}
+ #trail .tr-tools{bottom:max(6.1%,env(safe-area-inset-bottom));gap:.69em}
+ #trail .tr-tools button{padding-inline:1.09em}
+ .tr-lamps i{left:var(--px);top:var(--py);width:12%}
+ .tr-lamps i:first-child{width:17%}
+ .tr-glint{width:4.5%;left:58%;top:40.4%}
+ .tr-fly:nth-child(3n){display:none}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:77/100){
+ #trail .tr-land{mask-image:linear-gradient(90deg,transparent,black 8% 92%,transparent)}
+}
+@media(max-height:700px) and (max-aspect-ratio:1/1){
+ #trail .tr-moon-title{top:60px;font-size:min(8.2vw,4.9svh)}
+ #trail .tr-tools{bottom:4.6%}
+}
+@media(max-width:355px){
+ #trail .tr-tools button{padding-inline:.76em;gap:.35em}
+ #trail .tr-tools .tr-pass{padding-right:.55em}
+ #trail .tr-tools{gap:.6em}
+}
+@media(max-height:535px) and (min-aspect-ratio:1/1){
+ #trail{--moon-size:clamp(11px,1.6vw,14px);--moon-tool:12px;min-height:340px}
+ #trail .tr-tools{bottom:3.5%}
+ #trail .tr-moon-title{font-size:min(4.3vw,7svh)}
+}
+/* 中央已有大型粉色相机站，不让同名工具与地图标题相互挤压。 */
+body[data-chapter="5"] header .tools .vf-shortcut{display:none}
+#trail .tr-sites .tr-site .tr-plate{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:750;letter-spacing:.015em}

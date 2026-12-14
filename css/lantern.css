@@ -1,0 +1,32 @@
+/* 入口的拉绳与晚安夜灯呼应。两张背景分别合成，仅过渡透明度。 */
+.he-glade{position:absolute;inset:0;opacity:0;background:#062436 url(../assets/dream.webp?v=eaa6a6be8578721d) center/cover;transition:opacity 1.12s ease;pointer-events:none}
+.he-glade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 13% at 50% 81%,#ffec9459,transparent),radial-gradient(ellipse at 50% 23%,#4dc8ff26,transparent 58%)}
+#home.he-night .he-glade{opacity:1}
+#home.he-night .sunray{visibility:hidden}
+#home .company .sprite:after{content:"";position:absolute;inset:0 -24% -6%;z-index:-2;pointer-events:none;opacity:0;transition:opacity .7s ease;transition-delay:calc(var(--i)*.085s);background:radial-gradient(ellipse 50% 10% at 50% 90%,#fff4b8aa,#ffc25f41 62%,transparent),radial-gradient(ellipse 50% 56% at 50% 54%,#fff8ab82,#fff9c040 52%,transparent 96%)}
+#home.he-night .company .sprite:after{opacity:1}
+.he-pull{--drop:clamp(52px,min(6vw,9svh),106px);position:absolute;top:-8%;left:17.8%;translate:-50% 0;height:32%;width:var(--drop);touch-action:none;cursor:grab;z-index:9;user-select:none}
+.he-pull:active{scale:1;cursor:grabbing}
+.he-pull span{position:absolute;inset:0;transform-origin:50% 0;animation:heSway 3.3s ease-in-out infinite alternate}
+.he-pull i{position:absolute;top:0;left:50%;width:3px;bottom:4%;border-radius:4px;background:repeating-linear-gradient(139deg,#a65b12,#ffdb7b 2px,#fffde8 4px,#eda447 6px);box-shadow:1px 0 2px #583918}
+.he-pull i:after{content:"";position:absolute;bottom:calc(var(--drop)*.48);width:calc(var(--drop)*.12);aspect-ratio:1;border-radius:50%;left:50%;translate:-50% 0;background:radial-gradient(circle at 40% 30%,#fff,#ffdd77 24%,#e28426 69%);box-shadow:0 0 7px #fbc34f}
+.he-pull svg{position:absolute;left:0;bottom:0;translate:0 50%;width:100%;height:auto;filter:drop-shadow(0 3px #b66624) drop-shadow(0 0 12px #ffc62781);transition:scale .31s var(--spring)}
+.he-pull:hover svg,.he-pull:focus-visible svg{scale:1.12}
+.he-pull b{position:absolute;left:50%;top:calc(100% + var(--drop)*.53);transform:translateX(-50%);font-size:clamp(12px,1vw,21px);font-weight:700;letter-spacing:.12em;white-space:nowrap;color:#fff0ad;text-shadow:0 2px 3px #00180c}
+.he-night .he-pull svg{filter:drop-shadow(0 2px #b66624) drop-shadow(0 0 12px #ffe48c)}
+@keyframes heSway{from{rotate:-2.2deg}to{rotate:2.2deg}}
+#home:not(.active) .he-pull span,.he-pull:active span,.calm .he-pull span{animation-play-state:paused}
+.he-seed{display:block;position:absolute;top:0;left:0;z-index:11;pointer-events:none;width:clamp(22px,2.8vw,58px);aspect-ratio:1;filter:drop-shadow(0 0 7px #ffdb67)}
+.he-seed svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-aspect-ratio:6/5){.he-pull{left:10%;height:33%}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .he-pull{--drop:clamp(34px,min(11.2vw,5.7svh),68px);left:11%;height:20.6%}
+ .he-pull b{display:none}
+ .he-pull i{width:2px;top:calc(8svh + 47px);mask:linear-gradient(transparent,#000 12px)}
+}
+@media(max-height:500px) and (orientation:landscape){.he-pull{left:15%;height:30%}.he-pull b{display:none}}
+@media(prefers-reduced-motion:reduce){.he-pull span{animation:none}.he-glade,#home .company .sprite:after{transition:none}}
+body:not([data-chapter="7"]):not(.on-light) .tools .tr-shortcut{background:#0b322d9e;border-color:#fff6c275;color:#fff8dc;box-shadow:none}
+body.on-light .tools .tr-shortcut{background:#fffcdfac;border-color:#47685850;color:var(--ink);box-shadow:none}
+body[data-chapter="5"] .tools .tr-shortcut,body[data-chapter="11"] .tools .fy-shortcut{display:none}
+

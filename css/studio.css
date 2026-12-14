@@ -1,0 +1,83 @@
+/* 收藏卡各自拥有透视空间，牌组叠放由外层控制。 */
+#cast .cards{position:relative;container-type:inline-size;transform:none;transform-style:flat;perspective:none;backface-visibility:visible;isolation:isolate}
+#cast .cards:before{content:"";position:absolute;inset:6% -4% -5% -1%;border-radius:14%;background:#7443194a;filter:blur(20px);transform:rotate(7deg)}
+.dc-slot,.dc-touch,.dc-turn,.dc-face,.dc-slab,.dc-flare{display:block;position:absolute;inset:0;border-radius:7%/5.2%}
+.dc-slot{perspective:1450px;transform-origin:52% 55%;background:none}
+#cast .dc-touch,#cast #roleCard{width:100%;height:100%;border:none;appearance:none;background:transparent;box-shadow:none;transform:none;transform-style:preserve-3d;touch-action:pan-y;user-select:none;transition:none;scale:1;outline-offset:10px}
+#cast .dc-touch:active{cursor:grabbing}
+.dc-turn{transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .76s cubic-bezier(.38,.08,.22,1)}
+.dc-touch.flipped .dc-turn{transform:rotateY(180deg)}
+.dc-slab{background:#e7b563;box-shadow:0 10px 19px #6d360f3b}
+.dc-slab:before,.dc-slab:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#c1863d,#fee394,#c7943c);border-radius:inherit;transform:translateZ(1.5px)}
+.dc-slab{transform-style:preserve-3d}
+.dc-slab:after{transform:translateZ(-1.5px)}
+.dc-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1.26cqw solid #fff2c4;outline:.3cqw solid #c18e4e;color:#fff7d1;box-shadow:inset 0 0 0 .45cqw #94632b,inset 0 0 0 .8cqw #ffdd8a,0 .6cqw .6cqw #63331233;text-align:center}
+.dc-f{transform:translateZ(3px);background:linear-gradient(#051c2e44,#051e2900 48%,#0a2616ac 85%),url(../assets/forest.webp?v=5a405d67e5a164f2) var(--pos) 50%/cover}
+.dc-bite{position:absolute;inset:-1%;background:radial-gradient(ellipse closest-side at 50% 44%,#fff6 0%,transparent 96%),linear-gradient(to top,var(--edge) 2%,var(--face) 16%,transparent 16.6%,transparent 78%,var(--edge) 99%);box-shadow:inset 0 0 6cqw #143922bb}
+.dc-bite:before{content:"";position:absolute;width:155%;height:33%;left:-27.5%;top:80%;border-radius:50%;border-top:.7cqw solid #ffe389;background:linear-gradient(var(--face),var(--edge) 55%)}
+.dc-trim{position:absolute;inset:0;width:100%;height:100%}
+.dc-no,.dc-leaves,.dc-mini,.dc-mini svg,.dc-foot,.dc-hero,.dc-shadow{position:absolute}
+.dc-no{top:6%;left:9%;font:700 4.4cqw/1 Georgia;letter-spacing:.1em}
+.dc-leaves{color:#ffe092;top:5.3%;width:16%;left:42%;line-height:1}
+.dc-leaves svg{width:100%;height:auto}
+.dc-mini{top:6.7%;right:7%;width:20%;height:6%}
+.dc-mini svg{width:28%;height:auto;left:8%}
+.dc-mini svg:nth-child(2){left:36%;width:37%;top:-23%}
+.dc-mini svg:nth-child(3){left:72%;width:22%}
+.dc-shadow{width:80%;bottom:16%;height:7%;left:10%;background:radial-gradient(ellipse,#001b18aa,transparent 65%)}
+.dc-hero{height:71%;width:93%;object-fit:contain;left:3.5%;bottom:19.6%;filter:drop-shadow(.8cqw 1.65cqw 1cqw #12232166);transform-origin:50% 92%;transition:transform .52s var(--spring)}
+.dc-slot[aria-hidden=true] .dc-hero{filter:none}
+#roleCard:hover .dc-hero{transform:scale(1.044) translateY(-1.2%)}
+.dc-foot{left:10%;right:10%;bottom:6.4%;display:flex;align-items:center;justify-content:space-between}
+.dc-foot b{font:400 10cqw/1.05 Wonder,sans-serif;color:#fff3bc;text-shadow:0 .5cqw 0 #34140c99}
+.dc-face small{font:700 3.62cqw/1.5 "PingFang SC",sans-serif;color:#fff3ce}
+.dc-flare{pointer-events:none;transform:translateX(-114%);background:linear-gradient(114deg,transparent 22%,#fcfffb0c 34%,#faffff52 42%,#eafffb20 49%,#fff8c639 51%,transparent 64%)}
+.dc-b{transform:rotateY(180deg) translateZ(3px);background:radial-gradient(ellipse at 50% 39%,var(--face),var(--edge) 73%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%}
+.dc-b:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from -4deg at 50% 40%,#fff 0deg 6deg,transparent 7deg 15deg);opacity:.047;pointer-events:none}
+.dc-b img{width:49%;border-radius:50%;clip-path:circle(48.3% at 49.6% 49.3%);transform:rotate(6deg)}
+.dc-b b{font-size:7.05cqw;line-height:1.2;letter-spacing:.03em;color:#ffe89f}
+.dc-small{font-size:4cqw;letter-spacing:.28em;font-weight:700;color:#ffe6a3}
+.dc-quote{font-size:4.42cqw;width:80%;line-height:1.67;font-weight:600;min-height:3.35em}
+.dc-b small{position:absolute;bottom:7%;opacity:.88}
+.cast-actions{display:flex;align-items:center;gap:1.55em}
+#matchBtn{border-bottom:2px solid #13624573;border-radius:0;padding:5px 1px;font-size:clamp(14px,1.2vw,23px)}
+#matchBtn svg{transform:rotate(-35deg)}
+#badges button{transition:transform .36s var(--spring),box-shadow .36s}
+#badges button[aria-pressed=true]{transform:translateY(-11%) scale(1.06);box-shadow:0 9px 18px #ae661f52}
+#cast .bio p{min-height:5.6em}
+#cast .bio{position:relative;z-index:2}
+#cast .cards{z-index:3}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ #cast .cast-actions{justify-content:center}
+ #cast .bio p{min-height:4.65em}
+ .dc-b .dc-quote{font-size:4.88cqw}
+}
+@media(min-width:761px) and (max-aspect-ratio:1.15){#cast .bio p{min-height:7.43em}}
+@media(max-width:380px){.cast-actions{gap:1.08em}.cast-actions .primary{font-size:14px;padding:11px 20px}}
+
+
+/* 丝绒幕布的明暗织纹只绘制一次，两翼分别合成。 */
+#velvet i,#story .st-fold,#story .curtain{position:absolute;inset:0 auto 0 0;width:50.25%;pointer-events:none;transform-origin:left center}
+#velvet i+i,#story .right{left:auto;right:0;transform-origin:right center}
+#velvet i{will-change:transform;box-shadow:0 0 25px #34031988}
+#velvet i:before,#story .st-fold:before,#story .curtain:before{content:"";position:absolute;inset:0;background:url(../assets/velvet.webp?v=ee0f55999c701af4) center/100% 100% no-repeat}
+#velvet i+i:before,#story .right:before{transform:scaleX(-1)}
+#story .st-fold{z-index:6}
+#story .curtain{z-index:7;width:19.5%;transform:translate3d(0,0,0)}
+#story .curtain:before{background-image:url(../assets/wing.webp?v=02a0be7ffc5b5b5c)}
+#story .watcher{z-index:8}
+#story .w1{left:6.1%}
+#story .w2{right:6.1%}
+#story .linkbtn{font-weight:700;text-shadow:0 2px 5px #00271e}
+#story .play{transition:background .4s}
+#story .play:active{scale:1}
+#story .play:active span{transform:scale(.88)}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ #story .curtain{width:13%}
+ #story .st-fold{width:50.5%}
+ #story .w1{left:4%}#story .w2{right:4%}
+ #story .story-inner{z-index:3}
+ #story .linkbtn{background:#082920ad;padding:7px 13px;gap:3px}
+ #velvet i:before{background-size:190% 100%;background-position:right}
+}
+
