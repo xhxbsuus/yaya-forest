@@ -57,6 +57,7 @@
  function open(index,options={}){
   const scene=scenes[index]
   if(!scene||top()?.closing)return
+  window.yyPrepareScene?.(index)
   const origin=front()
   // 从已打开的工具点回上一层时，只退回已有的实例。
   if(current===index||layers.some(layer=>layer.index===index)){

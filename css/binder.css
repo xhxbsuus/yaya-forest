@@ -103,3 +103,12 @@ dialog#yy-binder{
  #yy-binder .bn-toc svg{display:none}
  #yy-binder .bn-top{padding-right:100px}
 }
+@media (pointer:coarse){
+ #yy-binder .bn-stage{overscroll-behavior:none}
+ #yy-binder .bn-close::before,#yy-binder .bn-toc::before{position:absolute;inset:-4px;content:""}
+ #yy-binder .bn-title select{font-size:max(16px,1em)}
+}
+@media (pointer:coarse) and (max-width:740px){
+ #yy-binder .bn-title select{font-size:16px}
+ #yy-binder .bn-title svg:last-child{width:15px;height:15px}
+}

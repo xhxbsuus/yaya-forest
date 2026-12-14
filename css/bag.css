@@ -165,3 +165,39 @@
 #treasures.tb-filtered .mk-hunt{display:none}
 #treasures .tb-head{background-image:linear-gradient(0deg,#17513f,transparent 38%),linear-gradient(90deg,#0d4335eb,#0f4d39a1 48%,#0b422ee8),url(../assets/dusk.webp?v=3f42c28d0783a28a);background-position:center 50%}
 
+@media (pointer:coarse){
+ #treasures .tb-paper{touch-action:pan-y}
+ #treasures .tb-tabs button{min-height:34px}
+ #treasures .tb-gallery{min-height:30px;margin-top:4px}
+ #treasures .x:after,#treasures .tb-map:after{content:"";position:absolute;inset:-5px}
+ #treasures .tb-map{position:relative}
+ #treasures .mk-item{touch-action:pan-y}
+}
+@media(max-width:780px) and (min-height:740px){
+ #treasures.tb-filtered #wares{grid-auto-rows:clamp(120px,17svh,170px)}
+ #treasures .mk-item span{font-size:12px}
+ #treasures .tb-story img{height:82px;width:72px}
+ #treasures .tb-story h3{font-size:24px}
+}
+@media(orientation:landscape) and (max-height:525px){
+ #treasures .tb-head{padding:3px 6% 3px 2%;display:flex;align-items:center;justify-content:center}
+ #treasures .tb-heading{display:none}
+ #treasures .tb-head .mk-hunt{padding-block:0}
+ #treasures .x{top:8px;right:11px;width:31px;height:31px}
+ #treasures.tb-filtered .tb-head{min-height:32px}
+ #treasures.tb-filtered .tb-heading{display:flex}
+ #treasures.tb-filtered .tb-heading h2,#treasures.tb-filtered .tb-pack{display:none}
+ #treasures .tb-tabs{padding:3px 0;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #treasures .tb-tabs button{padding:3px;min-height:28px;font-size:12px}
+ #treasures .tb-tabs button img,#treasures .tb-tabs button span{display:none}
+ #treasures #wares,#treasures.tb-filtered #wares{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:min(26svh,114px);padding:4px 3px 8px;gap:6px 0}
+ #treasures.tb-filtered .tb-paper{padding:0;gap:0}
+ #treasures .tb-story:not([hidden]){gap:7px}
+ #treasures .tb-story img{height:42px;width:37px}
+ #treasures .tb-story h3{display:none}
+ #treasures .tb-story p{font-size:12px}
+ #treasures .mk-item span{font-size:11px}
+ #treasures .mk-pass{margin-top:7px}
+ #treasures .mk-pass button{height:37px}
+ #treasures .tb-gallery{min-height:23px}
+}

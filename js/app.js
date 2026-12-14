@@ -18,7 +18,7 @@ let playSeq=0;
 $('.play').onclick=async()=>{const seq=++playSeq;video.controls=true;$('.play').hidden=true;$('#story').classList.add('playing');try{await video.play()}catch{if(seq===playSeq&&(current===2||window.inPlace?.has(2))){stopMovie();toast('请点击播放键重试')}}};
 video.addEventListener('ended',()=>{stopMovie();storyProgress=true;$('.play b').textContent='再看一次';video.currentTime=0;chord([7,12,16]);$('#story .linkbtn').animate([{scale:1},{scale:1.1},{scale:1}],650)});
 function setScene(n){
- if(current===n)return;$('.toast').classList.remove('visible');current=n;document.body.dataset.chapter=n;window.mirrorScene?.(n===7);
+ window.yyPrepareScene?.(n);if(current===n)return;$('.toast').classList.remove('visible');current=n;document.body.dataset.chapter=n;window.mirrorScene?.(n===7);
  document.body.classList.toggle('on-light',scenes[n].classList.contains('light'));
  all('#rail button').forEach((b,i)=>b.setAttribute('aria-current',i===n));
  if(n!==2)stopMovie();
@@ -46,8 +46,8 @@ function locate(){
  }
 }
 
-function go(n){if(!scenes[n])return;if($('#treasures')?.open)$('#treasures').close();if(current===7&&n!==7)window.stopMirror?.();if(n===11)window.forestShelf?.showBooks();if(nav.open)nav.close();scenes[n].scrollIntoView({behavior:calm?'instant':'smooth',block:'start'})}
-addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(locate)}},{passive:true});addEventListener('resize',locate);
+function go(n){if(!scenes[n])return;window.yyPrepareScene?.(n);if($('#treasures')?.open)$('#treasures').close();if(current===7&&n!==7)window.stopMirror?.();if(n===11)window.forestShelf?.showBooks();if(nav.open)nav.close();scenes[n].scrollIntoView({behavior:calm?'instant':'smooth',block:'start'})}
+addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(locate)}},{passive:true});addEventListener('resize',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(locate)}});
 function toast(t){if(window.inPlace?.message(t))return;$('.toast').textContent=t;$('.toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('.toast').classList.remove('visible'),2400)}
 $('#menuBtn').onclick=()=>nav.showModal();
 function dismiss(d){
@@ -206,7 +206,7 @@ catalog.push(
 const groups=[[6,1,2,3,5,4,7,8,9],[10,11,12,13,14,15,16,18,26,27,28,29],[19,20,21,22,23,24,25]],groupNames=['护牙装备','剧场收藏','日用文创'];
 const productImg=i=>window.pic('v'+($n(i)));
 const cabinet=window.makeCabinet({catalog,groups,groupNames,productImg,calm:()=>calm,chord,openHere:n=>window.inPlace.open(n,{unbox:n===4}),after:()=>box.focus(-1)})
-cabinet.prepare()
+if(!matchMedia('(pointer:coarse)').matches)cabinet.prepare()
 function detail(n,group){cabinet.open(n,group)}
 const quickPlays=['装备翻翻乐','文创试玩','拼图挑战','冰箱贴']
 $('#playNow').innerHTML=quickPlays.map((name,i)=>'<button type="button"><img alt="" src="'+window.pic('b'+[0,1,3,2][i])+'"><b>'+name+'</b></button>').join('')

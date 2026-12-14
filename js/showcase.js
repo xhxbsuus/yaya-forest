@@ -364,7 +364,7 @@ window.makeDisplay=function(el,{pic=window.pic,chord=()=>{}}={}){
  function resize(){
   if(!active)return
   const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return
-  renderer.setPixelRatio(Math.min(2.25,Math.max(1.5,window.devicePixelRatio||1)));renderer.setSize(w,h,false)
+  renderer.setPixelRatio(Math.min(matchMedia('(pointer:coarse)').matches?1.45:2.25,window.devicePixelRatio||1));renderer.setSize(w,h,false)
  }
  function frame(stamp){
   if(!active)return

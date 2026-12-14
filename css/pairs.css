@@ -116,3 +116,15 @@
  #yy-pairs[open],#yy-pairs * ,#yy-pairs *:after{animation:none!important;transition:none!important}
  #yy-pairs .yp-card:not(.yp-up):hover .yp-turn{transform:none}
 }
+
+/* 与旋转曲线的 90 度时刻同步，避免 WebKit 把所有谜底镜像画到牌背。 */
+.yp-face,.yp-back{visibility:visible;transition:visibility 0s linear .081s}
+.yp-card:not(.yp-up) .yp-face,.yp-card.yp-up .yp-back{visibility:hidden}
+.yp-drag .yp-face,.yp-drag .yp-back,body.calm .yp-face,body.calm .yp-back{transition:none}
+.yp-card.yp-drag.yp-past .yp-face{visibility:visible}
+.yp-card.yp-drag.yp-past .yp-back{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.yp-face,.yp-back{transition:none}}
+@media(hover:none) and (pointer:coarse){
+ #yy-pairs .yp-card{-webkit-touch-callout:none}
+ .yp-turn>i:nth-child(even),.yp-turn>i:nth-child(3),.yp-turn>i:nth-child(5){display:none}
+}

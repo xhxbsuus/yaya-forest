@@ -1,0 +1,72 @@
+/* 避免 WebKit 在层叠的 3D 场景里合成镜像反面。转过侧边再交换可见面。 */
+.yb-root .yb-inside,.yb-root.show-inside .yb-top{visibility:hidden}
+.yb-root.show-inside .yb-inside{visibility:visible}
+.yb-root .yb-lid button{transition:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.yy-ticket .yy-ticket__face{visibility:hidden;transition:visibility 0s .33s}
+.yy-ticket[data-side=front] .yy-ticket__face:first-child,.yy-ticket[data-side=back] .yy-ticket__back{visibility:visible}
+.yy-ticket .yy-ticket__face[inert] button{pointer-events:none}
+body.calm .yy-ticket .yy-ticket__face{transition:none}
+@media(pointer:coarse),(max-width:820px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body header{padding-top:max(12px,env(safe-area-inset-top));padding-inline:max(3.5vw,env(safe-area-inset-left)) max(3.5vw,env(safe-area-inset-right))}
+ html body header .tools .tool.vf-shortcut{width:auto;padding:0 10px;gap:5px;min-width:max-content}
+ html body header .tools{gap:5px}
+ header .tools button,#home button,main button{-webkit-tap-highlight-color:transparent}
+ body header .tools button:not(.sound):after{content:"";position:absolute;inset:-3px -2px}
+ body header .tools button{position:relative}
+ #rail{display:none}
+ .scene:not(.active) *,.scene:not(.active) *::after,.scene:not(.active) *::before{animation-play-state:paused!important}
+ .scene:not(.active) .inner{transition-duration:.28s}
+ .scene.active>.inner{transition-duration:.48s}
+ .ex-panel,.ex-panel img{touch-action:pan-y}
+ #postcard #pc-name{font-size:16px;width:min(5.6em,22vw)}
+ .pc-paper button,.pc-tabs button,.pc-actions button{min-height:32px}
+ .pc-extras{font-size:12px}
+ #ticketStage .yy-ticket__face{filter:none}
+ .yy-ticket .yy-ticket__face button.yy-ticket__day{width:8.75%}
+ .yy-ticket__rotor{transition-duration:.64s}
+ .yy-ticket .yy-ticket__face{transition-delay:.26s}
+ #ticketStage .yy-ticket__face button.yy-ticket__turn{touch-action:pan-y}
+ .yb-root .yb-shadow{filter:blur(10px)}
+ .yb-root .yb-lid button{touch-action:none}
+ .yb-root .yb-slot:enabled b:before{inset:-19px}
+ #boxStage .yb-real{filter:none}
+ #ex-zoom .x{width:42px;height:42px}
+ .pc-tray button:is(:hover,:focus-visible){transform:rotate(0deg)}
+ .pc-tray button:active{transform:scale(.94)}
+ .pc-print canvas{touch-action:pan-y}
+ .pc-print.has-stickers canvas{touch-action:none}
+ .pc-tabs button{padding-inline:0}
+}
+@media(max-width:420px){
+ body header .brand{font-size:17px;gap:4px}
+ body header .tools{gap:4px}
+ html body header .tools .tool.vf-shortcut{padding:0 8px;gap:4px}
+}
+@media(max-width:374px){html body header .brand span{display:none}}
+@media(max-width:760px) and (orientation:portrait){
+ html body #postcard{padding: max(62px,calc(env(safe-area-inset-top) + 47px)) 0 max(15px,env(safe-area-inset-bottom));gap:1.55svh}
+ #postcard h2{font-size:clamp(29px,5.35svh,44px)}
+ #postcard .pc-desk{gap:1.5em;font-size:clamp(11px,min(3.35vw,1.78svh),16px);width:min(87vw,46svh,460px)}
+ #postcard .pc-stickers{padding:5% 5% 4%;transform:rotate(.6deg)}
+ #postcard .pc-tabs{margin:0 0 2%}
+ #postcard .pc-tray{gap:.4em 1.3em}
+ #postcard .pc-line{margin:2% 0 1%}
+ #postcard .pc-extras{margin-top:5%;font-size:clamp(11.5px,3.1vw,14px)}
+ #postcard .pc-head b{font-size:1.2em}
+ #postcard .pc-paper button{font-size:.9em}
+ #postcard .pc-actions button{font-size:1.03em}
+ #postcard .pc-actions .primary{padding:.65em 1em}
+ #postcard .pc-pile{transform:rotate(-1.5deg)}
+ #postcard .pc-extras{transform:rotate(1.5deg)}
+ .ip-window #postcard{padding:54px 0 15px}
+ html body .ip-window #postcard .pc-desk{width:min(82vw,44svh)}
+}
+@media(max-height:630px) and (orientation:portrait){
+ #postcard .pc-line{display:none}
+ #postcard .pc-actions{margin-top:6px}
+ #postcard .pc-tabs button{min-height:27px}
+ #postcard .pc-extras label{font-size:0}
+}
+@media(prefers-reduced-motion:reduce){.yy-ticket .yy-ticket__face{transition:none}}
+

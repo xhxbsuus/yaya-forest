@@ -81,3 +81,14 @@
  #velvet i:before{background-size:190% 100%;background-position:right}
 }
 
+
+/* 部分 WebKit 合成器会透出翻转后的文字。卡片转到窄边时再切换可见面。 */
+.dc-touch .dc-face{visibility:visible;transition:visibility 0s linear .256s}
+.dc-touch:not(.flipped) .dc-b,.dc-touch.flipped .dc-f{visibility:hidden}
+body.calm .dc-touch .dc-face{transition:none}
+@media(prefers-reduced-motion:reduce){.dc-touch .dc-face,.dc-touch .dc-turn{transition:none}}
+@media(hover:none) and (pointer:coarse){
+ #roleCard:hover .dc-hero{transform:none}
+ .dc-slot[aria-hidden=true] .dc-turn .dc-flare{display:none}
+ #cast .dc-touch{-webkit-touch-callout:none;-webkit-user-select:none}
+}

@@ -82,3 +82,10 @@
 #challenge #molar.mc-overhead::before{opacity:.55;transform:scaleX(.85)}
 .mc-orbits{pointer-events:none}
 .mc-orbits i.mc-glint{background:#fffde0;box-shadow:none;clip-path:polygon(50% 0,59% 35%,68% 42%,100% 50%,68% 58%,59% 65%,50% 100%,41% 65%,32% 58%,0 50%,32% 42%,41% 35%);border-radius:0}
+
+@media(hover:none) and (pointer:coarse){
+ #challenge .mc-brush:hover:not(.mc-pick){rotate:-26deg}
+ #challenge .mc-brush,#challenge #molar canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+ #challenge .mc-brush.mc-pick{filter:none;will-change:translate}
+ #challenge #surfaces button{min-height:43px}
+}

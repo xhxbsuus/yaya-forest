@@ -4,12 +4,14 @@
  */
 ;(() => {
   'use strict'
-  const size = 384
+  const size = navigator.maxTouchPoints > 0 ? 320 : 384
   const empty = () => ({points:null, gesture:'none'})
 
   // 该函数整体进入独立的经典 Worker，避免从 file:// 读取模块或模型。
   function handWorker() {
     const unpack = async (s, type) => {
+      // 公网版的浏览器已解压二进制文件。离线版保留内嵌的 gzip 字符串。
+      if(s instanceof ArrayBuffer)return type?URL.createObjectURL(new Blob([s],{type})):new Uint8Array(s)
       let bytes
       if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(s)
       else {
@@ -84,7 +86,7 @@
 
   window.createHandSensor = async () => {
     const pack = window.yyHandResources
-    if (!pack || !window.Worker || !window.WebAssembly || !window.DecompressionStream)
+    if (!pack || !window.Worker || !window.WebAssembly || (!window.DecompressionStream && !(pack.runtime instanceof ArrayBuffer)))
       throw Error('当前浏览器无法载入本地手势模型')
     const frame = document.createElement('canvas')
     frame.width = frame.height = size

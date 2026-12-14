@@ -95,13 +95,13 @@
         b.dy=rand(-1170,330)+(b.x-253)*direction*2;
         b.spin=rand(-480,480)+direction*115;
       }
-      const steps=60,dt=1/180;
+      const steps=portrait?36:60,substeps=180/steps,dt=1/180;
       for(let k=0;k<steps;k++){
-        for(let n=0;n<3;n++)step(dt,(3*k+n)*dt);
+        for(let n=0;n<substeps;n++)step(dt,(substeps*k+n)*dt);
         for(const b of bodies){
-          if(k>26){
+          if(k>steps*.43){
             const home=initial[b.i][2]+360*Math.round((b.angle-initial[b.i][2])/360);
-            b.angle+=(home-b.angle)*.14;
+            b.angle+=(home-b.angle)*(portrait?.22:.14);
           }
           paths[b.i].push(pose(b));
         }
@@ -127,8 +127,9 @@
       return [(r.left+r.width/2-s.left)/scale,(r.top+r.height/2-s.top)/scale];
     }
     function fireworks(x,y){
-      for(let j=0;j<16;j++){
-        const f=document.createElement('em'),rad=tau*j/16,dist=rand(86,190)*(portrait?.74:1);
+      const count=portrait?10:16;
+      for(let j=0;j<count;j++){
+        const f=document.createElement('em'),rad=tau*j/count,dist=rand(86,190)*(portrait?.74:1);
         f.textContent=['✦','●','♥','★','✧'][j%5];
         f.style.cssText=`left:${x}px;top:${y}px;font-size:${rand(15,35)}px;color:${colors[j%5]}`;
         tray.appendChild(f);
@@ -185,7 +186,8 @@
       const turn=v=>`rotate(${v-32}deg)`;
       animate(arm,[{transform:turn(angle)},{transform:turn(direction*371),offset:.8},{transform:turn(direction*360)}],600,0,'cubic-bezier(.25,.18,.24,1)');
       if(angle)animate(fill,[{transform:`rotate(${angle*.07}deg)`},{transform:'none'}],200);
-      animate(box,[0,-1.35,1.05,-.7,.35,-.14,0].map(v=>({rotate:v*direction+'deg'})),660,15,'ease-in-out');
+      // 小屏避免旋转整个带有玻璃遮罩的机身，舱内反冲与旋钮仍独立运动。
+      if(!portrait)animate(box,[0,-1.35,1.05,-.7,.35,-.14,0].map(v=>({rotate:v*direction+'deg'})),660,15,'ease-in-out');
       animate(gate,[{transform:'none'},{transform:'translateY(8px) scaleY(.74)',offset:.34},{transform:'translateY(-3px)',offset:.84},{transform:'none'}],350,300,'ease-in-out');
       tumble(direction);
       const [x0,y0]=origin;

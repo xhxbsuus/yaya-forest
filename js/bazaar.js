@@ -9,7 +9,7 @@ window.mountBazaar=function({pic,catalog,people,detail,burst,toast,chord,reduced
   const aisle=document.createElement('div');aisle.className='mk-aisle'
   row.forEach((n,i)=>{
    const b=document.createElement('button'),art=document.createElement('div'),img=new Image(),label=document.createElement('span')
-   b.className='mk-item';b.dataset.item=n;art.className='mk-shape';img.alt='';img.src=pic('v'+f(n));img.decoding='async';img.loading='lazy'
+   b.className='mk-item';b.dataset.item=n;art.className='mk-shape';img.alt='';img.decoding='async';img.loading='lazy';img.dataset.itemPic='v'+f(n)
    label.textContent=catalog[n-1][0]
    if(masks[n]){img.style.clipPath=masks[n];art.classList.add('mk-cut')}else art.classList.add('mk-blend')
    b.style.setProperty('--sgn',i%2?'1':'-1');b.style.setProperty('--ground',[11,12,25,15,13,14].includes(n)?'15%':'6%')
@@ -20,6 +20,11 @@ window.mountBazaar=function({pic,catalog,people,detail,burst,toast,chord,reduced
   wares.append(aisle)
  })
  const clue=q('.mk-clue'),hint=clue.querySelector('button'),bag=wares.closest('#treasures')
+ const fillBag=()=>{if(bag&&!bag.open)return;for(const image of wares.querySelectorAll('img[data-item-pic]:not([src])')){
+   if(!image.closest('[hidden]'))image.src=window.picThumb?.(image.dataset.itemPic)||pic(image.dataset.itemPic)
+ }}
+ if(bag)new MutationObserver(fillBag).observe(bag,{attributes:true,subtree:true,attributeFilter:['open','hidden']})
+ else fillBag()
  const targets=[5,20,25],riddles=['倒过来，就会下一场金色的沙雨。','雨天一撑开，五个伙伴围成一圈。','我有五个小伙伴，天天贴在冰箱上。','三件都找到了！你是森林寻宝队长。']
  let found=0,hintTimer=0
  function describe(){
@@ -66,8 +71,13 @@ window.mountBazaar=function({pic,catalog,people,detail,burst,toast,chord,reduced
  function circle(x,y,r,ink){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=ink;c.fill()}
  const fonts='"PingFang SC","Microsoft YaHei",sans-serif'
  const colors=['#154e69','#174b73','#18553e']
+ const compact=matchMedia('(pointer:coarse)').matches
+ if(compact){can.width=1008;can.height=672}
  function paint(){
   if(!ready)return
+  const scale=can.width/1680
+  c.setTransform(scale,0,0,scale,0,0)
+  can.parentElement.classList.toggle('has-stickers',layers.length>0)
   const ink=colors[bg],img=load(['art19','art18','art1'][bg])
   c.clearRect(0,0,1680,1120);c.fillStyle='#fff9e9';c.fillRect(0,0,1680,1120)
   c.save()
@@ -116,7 +126,7 @@ window.mountBazaar=function({pic,catalog,people,detail,burst,toast,chord,reduced
   c.restore()
   q('.pc-undo').disabled=history.length===0;q('.pc-clear').disabled=!layers.length
  }
- function wake(){if(ready)return;ready=true;paint()}
+ function wake(){if(ready)return;ready=true;selectStickers(party);paint()}
  new IntersectionObserver((entries,observer)=>{if(entries[0].isIntersecting){wake();observer.disconnect()}},{rootMargin:'500px'}).observe(screen)
  function remember(){history.push(layers.map(l=>({...l})));if(history.length>50)history.shift()}
  function add(k){
@@ -128,11 +138,11 @@ window.mountBazaar=function({pic,catalog,people,detail,burst,toast,chord,reduced
   if(!reduced())q('.pc-print').animate([{scale:1},{scale:.987},{scale:1}],260)
  }
  function selectStickers(n){
-  party=n;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+  party=n;if(!ready)return;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
   tray.replaceChildren()
   for(let i=0;i<8;i++){
    const b=document.createElement('button'),key='s'+party+'_'+i,im=new Image()
-   b.title=people[party][0]+' · '+acts[party][i];im.alt=b.title;im.src=pic(key);b.append(im)
+   b.title=people[party][0]+' · '+acts[party][i];im.alt=b.title;im.decoding='async';im.loading='lazy';im.src=pic(key);b.append(im)
    b.onclick=()=>add(key);tray.append(b)
   }
   if(ready&&!reduced())tray.animate([{opacity:.32,translate:'10px 0'},{opacity:1,translate:'0 0'}],230)
@@ -163,8 +173,10 @@ window.mountBazaar=function({pic,catalog,people,detail,burst,toast,chord,reduced
   wake();paint()
   try{
    await Promise.all([load('c4'),load(['art19','art18','art1'][bg]),...layers.map(l=>load(l.k))].map(im=>im.decode()))
+   if(compact){can.width=1680;can.height=1120}
    paint()
    const data=await new Promise(res=>can.toBlob(res,'image/png'))
+   if(compact){can.width=1008;can.height=672;paint()}
    if(!data)throw Error()
    const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='牙牙精灵·'+stamps[bg]+'明信片.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),45000)
    if(screen.classList.contains('active'))toast('你的武汉明信片已生成');chord([7,12,16,19])

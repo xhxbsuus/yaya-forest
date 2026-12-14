@@ -5,6 +5,7 @@ const PI=Math.PI, sin=Math.sin,cos=Math.cos,exp=Math.exp,abs=Math.abs,sqrt=Math.
 const clip=(v,l=0,h=1)=>Math.min(h,Math.max(l,v));
 const mix=(a,b,t)=>a+(b-a)*t, smooth=t=>clip(t)**2*(3-2*clip(t));
 const minSoft=(a,b,w)=>Math.min(a,b)-Math.max(0,w-abs(a-b))**2/(4*w);
+const handheld=matchMedia('(pointer:coarse), (hover:none) and (max-width:980px)').matches;
 function field(x,y,z){
   const X=abs(x);
   // Four soft cusps, a shorter transverse groove and a soft valley at the crown.
@@ -21,7 +22,7 @@ function field(x,y,z){
 // Cell vertices approximate the zero crossing. Refine against the original field so
 // the vertex normals remain smooth at the tip, the seam and the inside of each root.
 function model(T,detail){
-  const W=detail?60:39,D=detail?46:31,S=W*W,h=2.54/(W-1);
+  const W=detail?(handheld?50:60):(handheld?34:39),D=detail?(handheld?38:46):(handheld?26:31),S=W*W,h=2.54/(W-1);
   const grid=new Float32Array(S*D),ids=new Uint32Array(S*D);
   const pos=[],normals=[],data=[],index=[],rgb=[];
   for(let k=0,p=0;k<D;k++)for(let j=0;j<W;j++)for(let i=0;i<W;i++)
@@ -148,7 +149,7 @@ void main(){
 // Geometry for the face, daisy pin and three tiny plaque characters.
 function sculpt(T,mesh,uniforms) {
   const mats=new Map(),geos=new Set(),eyes=[],brows=[],spots=[];
-  const sphere=new T.SphereGeometry(1,28,20),bead=new T.SphereGeometry(1,14,10);
+  const sphere=new T.SphereGeometry(1,handheld?22:28,handheld?15:20),bead=new T.SphereGeometry(1,handheld?10:14,handheld?8:10);
   function finish(kind,hex,side=0){
     const name=[kind,hex,side].join('.');
     if(!mats.has(name)){
@@ -266,7 +267,7 @@ function fallback(canvas,mesh,T) {
   const v=new T.Vector3(),normalMatrix=new T.Matrix3();
   let w,h,pixels,depth,screen=new Float32Array(0),colors=new Float32Array(0);
   function resize(W,H) {
-    const ratio=Math.min(1.55,495/Math.max(1,Math.min(W,H)),810/Math.max(W,H));
+    const ratio=Math.min(handheld?1.32:1.55,495/Math.max(1,Math.min(W,H)),810/Math.max(W,H));
     w=canvas.width=Math.max(1,Math.round(W*ratio));h=canvas.height=Math.max(1,Math.round(H*ratio));
     pixels=ctx.createImageData(w,h);depth=new Float32Array(w*h);
   }
@@ -330,7 +331,23 @@ function fallback(canvas,mesh,T) {
   }
   return {resize,draw};
 }
+// 手机在快滚到剧场时再创建几何体。直接打开任务窗或点击灯牌时也能立即唤起。
 window.mountTooth=function mountTooth(container,onHit){
+  if(!handheld||!window.IntersectionObserver)return createTooth(container,onHit);
+  let game=null,disposed=false;
+  function ensure(){
+    if(disposed)return null;
+    if(!game){nearby.disconnect();game=createTooth(container,onHit)}
+    return game;
+  }
+  const nearby=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting))ensure();
+  },{rootMargin:'100% 0px'});
+  nearby.observe(container);
+  return {focus:n=>ensure()?.focus(n),reset:()=>game?.reset(),
+    celebrate:()=>ensure()?.celebrate(),destroy:()=>{disposed=true;nearby.disconnect();game?.destroy()}};
+};
+function createTooth(container,onHit){
   const T=window.THREE;
   const scene=new T.Scene(), cam=new T.OrthographicCamera(-1,1,1,-1,.1,40);
   cam.position.z=7;cam.updateMatrixWorld();
@@ -358,14 +375,14 @@ window.mountTooth=function mountTooth(container,onHit){
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const ray=new T.Raycaster();
   let yaw=-.077,tilt=.09,aimY=yaw,aimX=tilt,zoom=1,selected=-1;
-  let anim=0,grab=null,last=0,burst=-1e4,stamp=-1e4,visible=true,dirty=true,dead=false,w=0,h=0;
+  let anim=0,grab=null,last=0,burst=-1e4,stamp=-1e4,visible=!window.IntersectionObserver,dirty=true,dead=false,w=0,h=0;
   function resize(){
     w=container.clientWidth;h=container.clientHeight;
     if(!w||!h)return;
     const z=1.34/Math.min(w,h);
     cam.left=-w*z;cam.right=w*z;cam.bottom=-h*z;cam.top=h*z;
     cam.updateProjectionMatrix();
-    if(renderer){renderer.setPixelRatio(Math.min(1.8,Math.max(devicePixelRatio||1,w<360?1.65:1.2),758/Math.max(w,h)));renderer.setSize(w,h,false)}
+    if(renderer){renderer.setPixelRatio(Math.min(handheld?1.56:1.8,Math.max(devicePixelRatio||1,w<360?1.65:1.2),758/Math.max(w,h)));renderer.setSize(w,h,false)}
     else cpu.resize(w,h);
     wake();
   }
@@ -378,7 +395,7 @@ window.mountTooth=function mountTooth(container,onHit){
     if(!visible||dead||document.hidden||!w||!h||stage?.classList.contains('victory'))return;
     const reduced=motion.matches||document.body.classList.contains('calm');
     const active=grab||pick||now-stamp<1150||now-burst<1480||abs(yaw-aimY)+abs(tilt-aimX)>.002;
-    if(!dirty&&reduced&&!active)return;
+    if(!dirty&&(reduced||handheld&&cpu)&&!active)return;
     const ms=now-last;
     if(!dirty&&ms<(cpu?(active?29:71):(active?14:39))){anim=requestAnimationFrame(frame);return}
     const delta=Math.min(55,Math.max(1,ms));last=now;dirty=false;
@@ -404,7 +421,7 @@ window.mountTooth=function mountTooth(container,onHit){
     uniforms.sparkle.value=reduced?-5:win?3.2*(a-.64):t<1.06?5.2*(t-.40):-5;
     mesh.updateMatrixWorld();
     if(renderer)renderer.render(scene,cam);else cpu.draw(cam,uniforms);
-    if((!reduced||grab)&&!anim)anim=requestAnimationFrame(frame);
+    if((!reduced||grab)&&!(handheld&&cpu&&!active)&&!anim)anim=requestAnimationFrame(frame);
   }
   function near(target){return yaw+Math.atan2(sin(target-yaw),cos(target-yaw))}
   const stage=container.closest('#challenge'),holder=container.parentNode;
@@ -428,13 +445,14 @@ window.mountTooth=function mountTooth(container,onHit){
     }
   }
   function drift(e){
-    if(!visible||!w||quiet())return;
+    if(!visible||!w||quiet()||e.pointerType==='touch')return;
     const r=container.getBoundingClientRect();
     gaze=[clip((e.clientX-r.left-r.width/2)/r.width,-1,1),clip((e.clientY-r.top-r.height/2)/r.height,-1,1)]
   }
   stage?.addEventListener('pointermove',drift,{passive:true});
   function bubbles(x,y,n,glint=false){
-    if(!foam||!visible||quiet()||foam.childElementCount>53)return;
+    if(!foam||!visible||quiet()||foam.childElementCount>(handheld?30:53))return;
+    if(handheld)n=Math.min(9,n);
     const r=foam.getBoundingClientRect();
     for(let i=0;i<n;i++){
       const b=document.createElement('i'),scalar=Math.random(),dx=(Math.random()-.5)*w*.64;
@@ -459,21 +477,28 @@ window.mountTooth=function mountTooth(container,onHit){
   }
   if(brush){
     brush.onpointerdown=e=>{
-      if(pick||e.button!==0||cleaned.size===3)return;
+      if(pick||grab||e.button!==0||cleaned.size===3)return;
       scrub?.cancel();
       brush.setPointerCapture(e.pointerId);
       pick={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,distance:0,next:0};
     };
     brush.onpointermove=e=>{
       if(!pick||e.pointerId!==pick.id)return;
-      if(!pick.drag&&Math.hypot(e.clientX-pick.x,e.clientY-pick.y)<5)return;
-      pick.drag=true;
-      brush.classList.add('mc-pick');
-      const r=holder.getBoundingClientRect(),p=container.getBoundingClientRect();
+      if(!pick.drag){
+        if(Math.hypot(e.clientX-pick.x,e.clientY-pick.y)<5)return;
+        pick.drag=true;brush.classList.add('mc-pick');
+        const r=holder.getBoundingClientRect();
+        // 把刷毛中心（SVG 坐标 45,64）准确对齐手指，横屏竖屏与弹窗都使用实际位置。
+        const svg=brush.querySelector('svg'),matrix=svg?.getScreenCTM();
+        const marker=matrix?{x:45*matrix.a+64*matrix.c+matrix.e,y:45*matrix.b+64*matrix.d+matrix.f}:
+          {x:r.left+r.width*.83-h*.218,y:r.top+r.height*.59-h*.139};
+        pick.head=marker;pick.bounds=container.getBoundingClientRect();
+      }
+      const p=pick.bounds;
       const x=e.clientX,y=e.clientY;
-      brush.style.translate=(x-r.left-r.width*.83+h*.218)+'px '+(y-r.top-r.height*.59+h*.139)+'px';
+      brush.style.translate=(x-pick.head.x)+'px '+(y-pick.head.y)+'px';
       const now=performance.now(),inside=Math.hypot((x-p.left-p.width/2)/p.width,(y-p.top-p.height*.43)/p.height)<.39;
-      if(inside&&now-lastPop>48){bubbles(x,y,2);lastPop=now}
+      if(inside&&now-lastPop>(handheld?76:48)){bubbles(x,y,2);lastPop=now}
       if(inside&&now>pick.next){
         pick.distance+=Math.hypot(x-(pick.px??x),y-(pick.py??y));
         if(pick.distance>w*.16){brushHit();pick.distance=0;pick.next=now+1410}
@@ -515,7 +540,7 @@ window.mountTooth=function mountTooth(container,onHit){
   }
   function celebrate(){burst=performance.now();clearTimeout(spinTimer);spinTimer=setTimeout(()=>{turn(0);selected=-1;wake()},480);wake()}
   function down(e){
-    if(grab||e.button!==0)return;
+    if(grab||pick||e.button!==0)return;
     clearTimeout(spinTimer);grab={id:e.pointerId,x:e.clientX,y:e.clientY,rx:yaw,tx:tilt,drag:false};
     aimY=yaw;aimX=tilt;
     canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';
@@ -577,7 +602,7 @@ window.mountTooth=function mountTooth(container,onHit){
   document.addEventListener('visibilitychange',wake);
   resize();
   // Let the GPU link the material before the audience reaches the stage.
-  if(renderer){
+  if(renderer&&!handheld){
     const preflight=()=>{if(!renderer||dead||visible||!w||!h)return;renderer.render(scene,cam)};
     if(window.requestIdleCallback)requestIdleCallback(preflight,{timeout:1100});else setTimeout(preflight,360)
   }

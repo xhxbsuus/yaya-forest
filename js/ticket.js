@@ -5,10 +5,11 @@ const W=1410,H=600,S=1078,names=['益牙牙','牙牙队长','美牙牙','壮牙�
 const ink='#10463e',gold='#be853e',light='#ffde8c',ivory='#fff5d4',teal='#237865',pi=Math.PI
 const family='"PingFang SC","Microsoft YaHei",sans-serif'
 const latin='Georgia,"Times New Roman",serif'
-const paper=()=>Object.assign(document.createElement('canvas'),{width:W*2,height:H*2})
+const scalePaper=matchMedia('(pointer:coarse)').matches?1:2
+const paper=(d=scalePaper)=>Object.assign(document.createElement('canvas'),{width:W*d,height:H*d})
 function painter(canvas){
  const c=canvas.getContext('2d')
- c.setTransform(2,0,0,2,0,0)
+ const ratio=canvas.width/W;c.setTransform(ratio,0,0,ratio,0,0)
  c.clearRect(0,0,W,H)
  c.lineJoin='round'; c.lineCap='round'
  const path=(d,fill,stroke,width=1)=>{
@@ -277,7 +278,7 @@ function mountTicket(container){
    if(!cache.has(k))cache.set(k,new Promise(resolve=>{
      const p=new Image()
      p.onload=()=>{art[k]=p;resolve();if(lastDraw&&(!art.night||!art['c'+hero]))return;if(lastDraw)draw()}
-     p.onerror=resolve;p.src=src
+     p.onerror=()=>{cache.delete(k);resolve()};p.src=src
    }))
    return cache.get(k)
  }
@@ -312,13 +313,22 @@ function mountTicket(container){
  }
  async function exportImage(download=false){
    await Promise.all([load('c'+hero),load('night')])
-   const out=paper()
+   if(!art.night||!art['c'+hero])throw Error('纪念票素材尚未准备好')
+   const out=document.createElement('canvas')
    const gap=72,pad=74
-   out.width+=pad*2;out.height=4*H+gap+pad*2
+   out.width=W*2+pad*2;out.height=4*H+gap+pad*2
    const c=out.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,out.width,out.height)
-   c.drawImage(front,pad,pad)
-   if(earned)c.drawImage(seal,pad,pad)
-   c.drawImage(back,pad,pad+H*2+gap)
+   if(scalePaper===1){
+    const layer=paper(2),f=painter(layer)
+    f.front(art,hero,id,earned);f.finish(false,grain);c.drawImage(layer,pad,pad)
+    if(earned){painter(layer).seal(art['c'+hero],hero);c.drawImage(layer,pad,pad)}
+    const g=painter(layer);g.back(bits);g.finish(true,grain);c.drawImage(layer,pad,pad+H*2+gap)
+    layer.width=layer.height=0
+   }else{
+    c.drawImage(front,pad,pad)
+    if(earned)c.drawImage(seal,pad,pad)
+    c.drawImage(back,pad,pad+H*2+gap)
+   }
    if(download&&out.toBlob){
      const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'))
      if(blob){const url=URL.createObjectURL(blob);setTimeout(()=>URL.revokeObjectURL(url),60000);return url}
@@ -326,12 +336,14 @@ function mountTicket(container){
    return out.toDataURL('image/png')
  }
  async function save(){
-   const src=await exportImage(true),a=document.createElement('a')
+   let src
+   src=await exportImage(true)
+   const a=document.createElement('a')
    a.download='森林谜影·'+names[hero]+'·双面纪念票_'+id+'.png'
    a.href=src;document.body.append(a);a.click();a.remove()
  }
  async function print(){
-   const src=await exportImage()
+   let src;try{src=await exportImage()}catch{toast('票面还在准备，稍后再打印');return}
    const frame=document.createElement('iframe')
    frame.title='森林谜影双面纪念票打印'
    frame.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;pointer-events:none;opacity:0;border:0;'

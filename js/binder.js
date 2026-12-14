@@ -118,20 +118,47 @@ function openBookShelf(index=0){
   select.onchange=()=>{reset(+select.value);select.blur()};
   let book,spreads,at,one,size,height,ratio,gesture,turn,frame=0,paint=0,bookmark=0;
   let zoom=1,panX=0,panY=0,range,count;
-  const images=new Map(),faces=new Map();
+  const images=new Map(),faces=new Map(),retries=new Map(),touches=new Map();
+  let pinch=null;
+  const touchScreen=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+  function freeFace(k){
+    const src=faces.get(k);
+    if(src)src.width=src.height=0;
+    faces.delete(k);
+  }
+  function freePaper(){for(const k of faces.keys())freeFace(k)}
+  function freePage(k){
+    const im=images.get(k);
+    if(im)im.onload=im.onerror=null;
+    images.delete(k);
+    clearTimeout(retries.get(k));retries.delete(k);
+  }
+  function freePages(){for(const k of images.keys())freePage(k)}
   const reduced=()=>document.body.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
   function invalidate(){
     if(!paint)paint=requestAnimationFrame(()=>{paint=0;draw()});
   }
-  function load(key){
+  function load(key,attempt=0){
     if(images.has(key))return images.get(key);
     const im=new Image();images.set(key,im);im.decoding='async';
-    im.onload=im.onerror=()=>{
+    im.onload=im.onerror=e=>{
       if(!dlg.open || images.get(key)!==im)return;
-      faces.clear();
+      if(e.type==='error'&&attempt<2){
+        retries.set(key,setTimeout(()=>{
+          if(!dlg.open||images.get(key)!==im)return;
+          freePage(key);load(key,attempt+1);
+        },650*(attempt+1)));
+      }
+      if(book.cards||key==='paper')freePaper();
+      else{
+        const idx=book.pages.indexOf(key);
+        for(const side of ['one','left','right'])freeFace(idx+side);
+        if(!turn&&spreads[at].l!==idx&&spreads[at].r!==idx)return;
+      }
       invalidate();
     };
-    im.src=window.pic(key);return im;
+    const url=window.pic(key);
+    im.src=attempt&&/^https?:/.test(url)?url+(url.includes('?')?'&':'?')+'retry='+attempt:url;return im;
   }
   function face(id,side){
     // 直接使用扫描图，避免为每个页面分配同等大小的位图副本。
@@ -149,7 +176,7 @@ function openBookShelf(index=0){
       p.font='600 42px sans-serif';p.textAlign='center';p.fillStyle='#496653';
       p.fillText(im.complete?'此页图像未能加载':'正在翻开第 '+(id+1)+' 页',500,505);
     }
-    if(faces.size>=6)faces.delete(faces.keys().next().value);
+    if(faces.size>=6)freeFace(faces.keys().next().value);
     faces.set(key,c);return c;
   }
   const toc=el('.bn-toc'),panel=el('#bn-index');
@@ -179,7 +206,7 @@ function openBookShelf(index=0){
   dlg.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toc.contains(e.target))hideIndex()},true);
   dlg.addEventListener('cancel',e=>{if(!panel.hidden){e.preventDefault();hideIndex();toc.focus()}});
   function reset(n){
-    book=shelf[n];select.value=n;images.clear();bookmark=0;hideIndex();toc.hidden=!!book.cards;panel.replaceChildren();
+    book=shelf[n];select.value=n;freePages();bookmark=0;hideIndex();toc.hidden=!!book.cards;panel.replaceChildren();
     progress.replaceChildren();
     if(book.cards)book.cards.forEach((card,i)=>{
       const button=document.createElement('button'),im=new Image();
@@ -208,13 +235,13 @@ function openBookShelf(index=0){
   }
   const findSpread=id=>spreads.findIndex(v=>v.l===id||v.r===id);
   function stopTurn(){
-    cancelAnimationFrame(frame);turn=gesture=null;zoom=1;panX=panY=0;
+    cancelAnimationFrame(frame);turn=gesture=pinch=null;touches.clear();zoom=1;panX=panY=0;
   }
   function resize(){
     const w=stage.clientWidth,h=stage.clientHeight;
     if(!w||!h)return;
-    stopTurn();faces.clear();
-    one=innerWidth<740 || innerWidth<innerHeight || (innerHeight<510 && navigator.maxTouchPoints>0);
+    stopTurn();freePaper();
+    one=innerWidth<740 || innerWidth<innerHeight || (innerHeight<510 && touchScreen);
     const n=book.cards?cards.length:book.pages.length;
     const firstPair=book.firstPair===3?3:2;
     spreads=[];
@@ -226,7 +253,8 @@ function openBookShelf(index=0){
     }
     at=findSpread(bookmark);
     const aspect=!book.cards&&Number(book.aspect)>0?Number(book.aspect):1;
-    ratio=Math.min(devicePixelRatio||1,2.5,Math.sqrt(5300000/(w*h)));
+    // 单页在高分屏上限制画布面积，避免每次拖页重绘上百万空白像素。
+    ratio=Math.min(devicePixelRatio||1,one&&touchScreen?2:2.5,Math.sqrt((one&&touchScreen?1380000:5300000)/(w*h)));
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     size=Math.round(Math.min(canvas.width/(one?1.07:2.12),canvas.height*aspect/1.115));
     height=Math.round(size/aspect);
@@ -253,7 +281,7 @@ function openBookShelf(index=0){
       for(const s of spreads.slice(Math.max(0,at-1),at+2)){
         for(const id of [s.l,s.r])if(id!==null)keep.add(book.pages[id]);
       }
-      for(const key of images.keys())if(!keep.has(key))images.delete(key);
+      for(const key of images.keys())if(!keep.has(key))freePage(key);
     }
     el('.bn-live').textContent=title;canvas.setAttribute('aria-label',title);
     setZoom(1);
@@ -274,10 +302,12 @@ function openBookShelf(index=0){
     if(turn||gesture)return;
     const old=zoom;zoom=Math.min(3,Math.max(1,value));
     pan(panX*zoom/old,panY*zoom/old);
+    zoomControls();draw();
+  }
+  function zoomControls(){
     minus.disabled=actual.disabled=zoom===1;plus.disabled=zoom===3;
     actual.textContent=Math.round(zoom*100)+'%';
-    help.textContent=zoom===1?'轻点两侧或左右拖动翻页  ·  按 ＋ 放大阅读':'拖动画面查看细节  ·  点百分比恢复整页';
-    draw();
+    help.textContent=zoom===1?(touchScreen?'左右滑动翻页  ·  双指张开放大':'轻点两侧或左右拖动翻页  ·  按 ＋ 放大阅读'):'拖动画面查看细节  ·  点百分比恢复整页';
   }
   minus.onclick=()=>setZoom(zoom-.5);plus.onclick=()=>setZoom(zoom+.5);actual.onclick=()=>setZoom(1);
   function flat(id,left){
@@ -304,7 +334,7 @@ function openBookShelf(index=0){
   function binding(left,right){
     const x=-left-.018,w=left+right+.036;
     g.save();
-    g.shadowOffsetY=.034*size;g.shadowBlur=.062*size;g.shadowColor='#051c17a8';
+    if(!(one&&(turn||pinch||zoom>1))){g.shadowOffsetY=.034*size;g.shadowBlur=.062*size;g.shadowColor='#051c17a8'}
     box(g,x,-.017,w,1.076,.042,'#092f29');
     g.shadowColor='transparent';
     box(g,x,-.021,w,1.067,.04,shade(g,0,-.02,0,1.046,['#4a9970','#23684e','#154c3c']));
@@ -317,7 +347,7 @@ function openBookShelf(index=0){
   // 以书脊为旋转轴，沿纸页宽度积分切线角得到三维曲线。
   // 每道纸带按相机投影的横向走向选择正反面，从装订侧向外绘制。
   function curve(front,back,t,grip){
-    const bend=Math.sin(Math.PI*t),steps=one?64:96;
+    const bend=Math.sin(Math.PI*t),steps=one&&touchScreen?40:one?64:96;
     const f=face(front,one?'one':'right'),b=face(back,one?'one':'left');
     const parts=[];
     let x=0,z=0,edge=0,low=0,high=0;
@@ -361,7 +391,7 @@ function openBookShelf(index=0){
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);
     const start=Math.round(canvas.width/2+size*zoom*shift+panX),top=Math.round(canvas.height/2-height*zoom*(zoom>1?.5:.52)+panY);
     g.setTransform(size*zoom,0,0,height*zoom,start,top);
-    g.imageSmoothingQuality=turn?'low':'high';
+    g.imageSmoothingQuality=turn||pinch||gesture?'low':'high';
     const single=one||(l.l===null&&r.l===null);
     const left=single?0:l.l!==null?1:clamp((t-.31)*1.65);
     const right=r.r!==null?1:clamp((.69-t)*1.65);
@@ -414,7 +444,20 @@ function openBookShelf(index=0){
     }
   }
   document.addEventListener('keydown',keydown);
+  function pinchState(){
+    const [a,b]=[...touches.values()],r=canvas.getBoundingClientRect();
+    return {dist:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:((a.x+b.x)/2-r.left-r.width/2)*ratio,y:((a.y+b.y)/2-r.top-r.height/2)*ratio};
+  }
   canvas.onpointerdown=e=>{
+    if(e.pointerType==='touch'){
+      if(turn&&!gesture||touches.size>=2)return;
+      touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      canvas.setPointerCapture(e.pointerId);
+      if(touches.size===2){
+        cancelAnimationFrame(frame);turn=gesture=null;
+        pinch={...pinchState(),zoom,px:panX,py:panY};invalidate();return;
+      }
+    }
     if(turn||gesture||!e.isPrimary||e.button!==0)return;
     const rect=canvas.getBoundingClientRect();
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,w:size/ratio*(one?1:2),px:panX,py:panY,
@@ -422,6 +465,14 @@ function openBookShelf(index=0){
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove=e=>{
+    if(touches.has(e.pointerId))touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&touches.size===2){
+      const q=pinchState();
+      zoom=Math.max(1,Math.min(3,pinch.zoom*q.dist/pinch.dist));
+      const f=zoom/pinch.zoom;
+      pan(q.x+(pinch.px-pinch.x)*f,q.y+(pinch.py-pinch.y)*f);
+      invalidate();return;
+    }
     if(!gesture||gesture.id!==e.pointerId)return;
     const dx=gesture.x-e.clientX;
     if(zoom>1){
@@ -438,9 +489,16 @@ function openBookShelf(index=0){
     }
   };
   function release(e){
+    touches.delete(e.pointerId);
+    if(pinch&&touches.size<2){
+      pinch=null;
+      if(zoom<1.035)setZoom(1);
+      else{zoomControls();invalidate()}
+      return;
+    }
     if(!gesture||gesture.id!==e.pointerId)return;
     const {x,y,t,dir}=gesture;gesture=null;
-    if(zoom>1)return;
+    if(zoom>1){invalidate();return}
     if(e.type==='pointerup'){
       if(turn)animate(turn.p>.26 || (Math.abs(e.clientX-x)>28 && e.timeStamp-t<320));
       else if(Math.hypot(e.clientX-x,e.clientY-y)<8)flipTo(at+dir);
@@ -448,10 +506,14 @@ function openBookShelf(index=0){
   }
   canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
   el('.bn-close').onclick=()=>dlg.close();
-  const ro=new ResizeObserver(()=>resize());
+  const ro=new ResizeObserver(()=>{
+    if(!dlg.open||!book)return;
+    if(Math.abs(canvas.width-stage.clientWidth*ratio)<1&&Math.abs(canvas.height-stage.clientHeight*ratio)<1)return;
+    resize();
+  });
   dlg.onclose=()=>{
     document.removeEventListener('keydown',keydown);
-    cancelAnimationFrame(frame);cancelAnimationFrame(paint);ro.disconnect();images.clear();faces.clear();dlg.remove();
+    cancelAnimationFrame(frame);cancelAnimationFrame(paint);ro.disconnect();freePages();freePaper();canvas.width=canvas.height=0;dlg.remove();
   };
   document.body.append(dlg);dlg.showModal();
   reset(index==='cards'?shelf.length-1:Number.isInteger(index)&&shelf[index]?index:0);

@@ -178,13 +178,14 @@
         drag.dx=e.clientX-drag.x;
         if(quiet() || Math.abs(drag.dx)<5 && !el.classList.contains('yp-drag'))return;
         el.classList.add('yp-drag');
+        el.classList.toggle('yp-past',Math.abs(drag.dx/drag.w*210)>90);
         el.style.setProperty('--swipe',Math.max(-164,Math.min(164,drag.dx/drag.w*210))+'deg');
       };
       function release(e){
         if(drag?.card!==card || drag.id!==e.pointerId)return;
         const dx=drag.dx;
         drag=null;
-        el.classList.remove('yp-drag');
+        el.classList.remove('yp-drag','yp-past');
         el.style.removeProperty('--swipe');
         if(e.type!=='pointerup' || Math.abs(dx)<6)return;
         suppress=card;

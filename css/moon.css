@@ -183,3 +183,11 @@
 /* 中央已有大型粉色相机站，不让同名工具与地图标题相互挤压。 */
 body[data-chapter="5"] header .tools .vf-shortcut{display:none}
 #trail .tr-sites .tr-site .tr-plate{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:750;letter-spacing:.015em}
+/* 不让被遮住的地图继续合成几十条光点动画。 */
+#trail:not(.active) :is(.tr-lamps i,.tr-fly,.tr-glint,.tr-medal),
+body:has(:is(#trailGame,#treasures,#yy-binder)[open]) #trail :is(.tr-lamps i,.tr-fly,.tr-glint,.tr-medal){animation-play-state:paused}
+@media (pointer:coarse){
+ #trail .tr-fly:nth-child(even){display:none}
+ #trail .tr-lamps i:nth-child(even){animation:none}
+ #trail .tr-lamps i:first-child{animation-duration:5s}
+}

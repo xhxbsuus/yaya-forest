@@ -151,3 +151,47 @@ body[data-chapter="7"] .tools .vf-shortcut{display:none}
  .vf-return,.vf-back{padding:.25em .7em}
  #studio .vf-controls button{padding:0 1em}
 }
+/* 手机上保留镜头、快门与返回按钮。使用弹窗可视高度，横屏不挤掉底部操作。 */
+@media(pointer:coarse),(max-width:760px){
+ #studio .vf-off{width:40px;height:40px;display:grid;place-items:center}
+ #studio .vf-note{max-width:33em;text-wrap:balance}
+ #studio .vf-hint{width:max-content;max-width:min(84vw,115%);text-align:center;white-space:normal}
+ #studio .vf-looks button{min-height:39px}
+ .ip-window[data-page="studio"] #studio{padding-block:clamp(37px,5.4svh,48px) 10px}
+ #studio .vf-friends{gap:min(2.4vw,.7em)}
+ #studio .vf-friends button{height:min(12.6vw,3.3em);width:min(12.6vw,3.3em)}
+}
+@media(orientation:portrait) and (max-width:760px) and (max-height:802px){
+ .ip-window[data-page="studio"] #studio,#studio{--s:min(1vw,.477svh);height:auto}
+ #studio .vf-info{font-size:clamp(13px,1.88svh,15px)}
+ #studio .vf-desk{gap:min(4.1svh,30px)}
+ #studio .vf-info h2{font-size:clamp(29px,4.45svh,34px)}
+ #studio .vf-lead{margin:.36em 0 .7em}
+ #studio .vf-gestures{margin:.94em 0 1.03em}
+ #studio .vf-note{margin:.9em auto .25em;font-size:clamp(11px,1.7svh,12px)}
+ #studio .vf-back,#studio .vf-return{padding:.34em .7em;min-height:30px}
+ #studio .vf-controls button{min-height:43px}
+}
+@media(orientation:portrait) and (max-height:650px){
+ #studio .vf-lead{display:none}
+ #studio .vf-info h2{margin-bottom:.35em;font-size:26px}
+ #studio .vf-info{font-size:13px}
+ #studio .vf-gestures{margin:.73em 0 .85em}
+ #studio .vf-gestures svg{height:2.1em;width:2.1em}
+ #studio .vf-gestures div{font-size:11px}
+ #studio .vf-note{margin:.8em auto 0;font-size:11px}
+ #studio .vf-desk{gap:24px}
+ #studio .vf-looks button{min-height:36px}
+ .ip-window[data-page="studio"] #studio,#studio{--s:min(1vw,.45svh)}
+ .ip-window[data-page="studio"] #studio{padding-block:33px 5px}
+}
+@media(orientation:landscape) and (max-height:440px) and (min-width:560px){
+ dialog.ip-window[data-page="studio"] #studio{padding:8px 0;min-height:100%;height:auto}
+ #studio .vf-looks button{min-height:35px}
+ #studio .vf-info h2{font-size:clamp(21px,7svh,29px)}
+ #studio .vf-gestures{margin:.7em auto}
+ #studio .vf-gestures svg{width:2em;height:2em}
+ #studio .vf-note{margin:.7em auto .2em}
+ #studio .vf-return,#studio .vf-back{min-height:29px}
+ #studio .vf-friends button{width:42px;height:42px}
+}

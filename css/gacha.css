@@ -130,3 +130,12 @@
 .ga-glass::before{opacity:.67}
 .ga-intro h2 span{font-weight:400}
 .ga-won:not(.ga-small) .ga-result{isolation:isolate}
+
+@media(hover:none) and (pointer:coarse){
+ #gacha button{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none}
+ #gacha .ga-knob{touch-action:none}
+ #gacha button:hover:not(:active){scale:1}
+ .ga-small.ga-visible .ga-globe{contain:paint;isolation:isolate}
+ .ga-small .ga-toy:not(.ga-got) img{filter:sepia(.56) saturate(.65)}
+ .ga-small.ga-won:not(.ga-busy) .ga-product{pointer-events:none}
+}

@@ -69,13 +69,24 @@
     </div><div class="yb-burst"></div></div>`;
     container.appendChild(root);
     const el=s=>root.querySelector(s),stage=el('.yb-stage'),lid=el('.yb-lid'),top=el('.yb-top'),inside=el('.yb-inside'),slots=Array.from(root.querySelectorAll('.yb-slot'));
-    let opened=false,drag=null,scale=1;
+    let opened=false,drag=null,scale=1,swapTimer=0;
+    const coarse=matchMedia('(pointer:coarse)').matches
+    // WebKit 在多层变换下会把内盖和盒底投影到同一平面，打开角度要补偿。
+    const appleProjection=/Apple/.test(navigator.vendor)
+    const swing=appleProjection?159:111
+    lid.style.setProperty('--lid-open',swing+'deg')
+    function showFace(inner){root.classList.toggle('show-inside',inner)}
+    function settle(open,instant=false){
+      clearTimeout(swapTimer)
+      if(instant||matchMedia('(prefers-reduced-motion:reduce)').matches)showFace(open)
+      else swapTimer=setTimeout(()=>showFace(open),open?193:335)
+    }
     const resize=()=>{scale=Math.min(container.clientWidth/888,container.clientHeight/824)||.5;stage.style.transform=`scale(${scale})`;};
     new ResizeObserver(resize).observe(container);resize();
     function burst(){
       if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
       const wrap=el('.yb-burst');wrap.replaceChildren();
-      for(let i=0;i<30;i++){
+      for(let i=0;i<(coarse?14:30);i++){
         const s=document.createElement('span'),x=(Math.random()-.5)*900,y=260+Math.random()*330,r=(Math.random()-.5)*800;
         s.textContent=['✦','✶','●','◆','♥'][i%5];
         s.style.cssText=`color:${['#ffdc5a','#ff839f','#47d3bc','#fff9bd'][i%4]};font-size:${15+Math.random()*23}px`;
@@ -87,7 +98,8 @@
     function focus(index){slots.forEach((s,i)=>s.classList.toggle('yb-selected',i===index));}
     function set(open){
       drag=null;lid.style.transition='';lid.style.transform='';
-      if(open===opened)return;
+      if(open===opened){settle(open,true);return}
+      settle(open);
       opened=open;
       root.classList.toggle('yb-open',open);
       top.disabled=open;inside.disabled=!open;top.setAttribute('aria-expanded',String(open));
@@ -108,8 +120,10 @@
         if(!drag||drag.id!==e.pointerId)return;
         const d=(drag.y-e.clientY)/scale;
         if(Math.abs(d)<5)return;
+        clearTimeout(swapTimer)
+        showFace((opened?111:0)+d*.44>(opened?46:61))
         lid.style.transition='none';
-        lid.style.transform=`rotateX(${Math.max(0,Math.min(111,(opened?111:0)+d*.44))}deg)`;
+        lid.style.transform=`rotateX(${(swing/111)*Math.max(0,Math.min(111,(opened?111:0)+d*.44))}deg)`;
       };
       side.onpointerup=e=>{
         if(!drag||drag.id!==e.pointerId)return;

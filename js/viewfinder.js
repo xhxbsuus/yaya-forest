@@ -3,6 +3,10 @@
  'use strict'
  const root=document.querySelector('#studio'), q=s=>root.querySelector(s)
  const video=q('#vf-feed'),fx=q('#vf-fx'),c=fx.getContext('2d'),proof=q('.vf-proof')
+ // 只缩小移动端实时特效层，取景视频和导出照片仍用原始画质。
+ const mobile=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
+ if(mobile)fx.width=fx.height=Math.min(840,Math.max(576,Math.round(Math.min(innerWidth,innerHeight)*1.85)))
+ const scale=fx.width/1000
  const hint=q('.vf-hint'),status=q('.vf-status'),timer=q('.vf-timer'),gauge=q('.vf-energy i'),noteLine=q('.vf-note')
  const looks=[...root.querySelectorAll('.vf-looks button')],gestures=[...root.querySelectorAll('[data-move]')]
  const themes=['星光','花园','极光'],light=['#ffdc6e','#ffaec7','#65ecff']
@@ -171,8 +175,10 @@
  function render(t){
   raf=0
   if(!active||document.hidden||mode==='proof')return
+  // 空闲预览和高刷屏限制无效重绘，手指绘制与实时追踪优先。
+  if(mobile&&!calm&&previous&&t-previous<(mode==='idle'&&!pointer&&!pens.length&&!rays.length?31:15)){wake();return}
   const dt=Math.max(0,Math.min(t-previous,65));previous=t
-  c.setTransform(.96,0,0,.96,0,0);c.clearRect(0,0,1000,1000)
+  c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,1000,1000)
   if(mode==='live'){
    const recent=t-lastFace<280&&target
    if(recent){
@@ -259,12 +265,19 @@
    models.push(sensor)
    if(models.length===2)noteLine.textContent=privacy
    else if(!models.faceError&&!models.handError)noteLine.textContent=kind==='face'?'微笑特效已就绪，正在准备手势…':'手势已就绪，正在准备微笑特效…'
+   let lastFrame=-1
    while(here()){
+    // 不重复推理同一个视频帧。移动端处理较慢时给界面线程留出时间。
+    if(video.readyState<2||(video.currentTime>0&&lastFrame===video.currentTime)){
+     await new Promise(r=>setTimeout(r,40));continue
+    }
+    lastFrame=video.currentTime
     const at=now()
     const data=await sensor.sample(video)
     if(!here())break
     read(data,now())
-    await new Promise(r=>setTimeout(r,Math.max(8,period-(now()-at))))
+    const elapsed=now()-at
+    await new Promise(r=>setTimeout(r,Math.max(mobile?Math.min(44,14+elapsed*.19):8,period-elapsed)))
    }
   }catch{
    sensor?.dispose()
@@ -295,17 +308,26 @@
    }
    if(session!==id||document.hidden||!active){trackStream.getTracks().forEach(track=>track.stop());return}
    stream=trackStream
+   clearTimeout(timeout)
+   timeout=setTimeout(()=>reset('未收到相机画面，请关闭占用相机的应用后重试'),13000)
    video.hidden=false;video.muted=true;video.playsInline=true
+   video.setAttribute('webkit-playsinline','')
+   message('已获授权，正在接入镜头…')
+   noteLine.textContent='相机只在本机取景，不录音。'
    video.srcObject=stream
    for(const track of stream.getVideoTracks())track.onended=()=>{if(session===id&&stream===trackStream)reset('镜头已关闭，可重新打开')}
    await video.play()
+   // iOS 切换到相机时，play() 完成和首帧可拍摄并不总在同一时刻。
+   while(session===id&&(video.readyState<2||!video.videoWidth||!video.videoHeight)){
+    await new Promise(r=>setTimeout(r,45))
+   }
    if(session!==id)return
    clearTimeout(timeout)
    timeout=setTimeout(()=>reset('相机已休息，点一下可以重新打开'),90000)
    started=now();setMode('live');wake()
    if(window.loadCameraModel)noteLine.textContent='微笑和手势特效准备中，现在就能拍照。'
-   sense(id,'face',window.createSmileSensor,seeFace,66)
-   sense(id,'hand',window.createHandSensor,seeHand,83)
+   sense(id,'face',window.createSmileSensor,seeFace,mobile?83:66)
+   sense(id,'hand',window.createHandSensor,seeHand,mobile?100:83)
   }catch(e){
    if(session!==id)return
    const deny=['NotAllowedError','SecurityError','PermissionDeniedError'].includes(e.name)
@@ -340,7 +362,7 @@
    const bh=960*1.16,bw=bh*cast[2].naturalWidth/cast[2].naturalHeight
    g.drawImage(cast[2],(960-bw)/2,19.2,bw,bh)
   }
-  g.drawImage(fx,0,0)
+  g.drawImage(fx,0,0,960,960)
   return el
  }
  // 选搭档仅重绘明信片。保留按下快门的同一帧，不再访问镜头。
@@ -355,12 +377,12 @@
  function pick(i,first){
   if(!freeze)return
   const before=card
-  card=postcard(freeze,i)
+  if(before&&!first&&badges[i].getAttribute('aria-pressed')==='true')return
+  card=postcard(freeze,i,before)
   const name=people[i][0]
   q('.vf-album b').textContent=name
   card.setAttribute('aria-label',(personal?'你':'美牙牙')+'和'+name+'的森林合影')
-  proof.replaceChildren(card)
-  if(before)before.width=before.height=0
+  if(!before)proof.replaceChildren(card)
   badges.forEach((b,j)=>{b.hidden=!personal&&j===2;b.setAttribute('aria-pressed',String(i===j))})
   if(!first){
    card.style.animation='none'
@@ -392,7 +414,7 @@
     if(source!==card)return
     if(!blob){message('保存失败，请重试');return}
     const url=URL.createObjectURL(blob)
-    a.href=url;a.click()
+    a.href=url;document.body.append(a);a.click();a.remove()
     setTimeout(()=>URL.revokeObjectURL(url),18000)
    },'image/png')
   }catch{message('保存失败，请重试')}
@@ -432,12 +454,19 @@
  addEventListener('pagehide',()=>reset())
  window.mirrorScene(current===7)
 
-  function postcard(portrait,partner){
-    const canvas=document.createElement('canvas');
-    canvas.width=1500;canvas.height=1120;
+  function postcard(portrait,partner,cached){
+    // 换搭档时复用导出画布，避免 iOS 短时间不断申请 6.7 MB 像素缓存。
+    const canvas=cached||document.createElement('canvas');
+    if(!cached){canvas.width=1500;canvas.height=1120}
     const c=canvas.getContext('2d');
+    c.textAlign='start'
     const rect=(x,y,w,h,r,color,l=0)=>{
-      c.beginPath();c.roundRect(x,y,w,h,r);
+      c.beginPath()
+      if(c.roundRect)c.roundRect(x,y,w,h,r)
+      else{
+       c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r)
+       c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()
+      }
       if(l){c.strokeStyle=color;c.lineWidth=l;c.stroke()}
       else{c.fillStyle=color;c.fill()}
     };
