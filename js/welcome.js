@@ -86,3 +86,28 @@ const crop=[[13,90,0],[32,96,-3],[50.6,80,4],[68.7,100,-2],[87,89,1]];
 
 function lineup(){return people.map(([name],i)=>'<button class="sprite" style="--x:'+crop[i][0]+'%;--h:'+crop[i][1]+'%;--y:'+crop[i][2]+'%;--i:'+i+'" data-role="'+i+'" aria-label="认识'+name+'"><img alt="" src="'+window.pic('c'+i)+'"><span>'+name+'</span></button>').join('')}
 document.querySelector('.company').innerHTML=lineup();
+
+// 弱网下入口已经出现，余下的脚本可能还在路上。保留最近一次点选，准备好后执行。
+;(()=>{
+ if(!window.yyCover||document.readyState!=='loading')return
+ const root=document.getElementById('home')
+ let pending=null
+ function queue(e){
+  if(window.inPlace)return
+  const button=e.target.closest('#home button,header button')
+  if(!button)return
+  pending=button
+  e.preventDefault()
+  e.stopImmediatePropagation()
+  const hint=root.querySelector('.scrollhint')
+  if(hint){hint.setAttribute('role','status');hint.firstChild.nodeValue='正在准备互动…'}
+ }
+ document.addEventListener('click',queue,true)
+ document.addEventListener('DOMContentLoaded',()=>{
+  document.removeEventListener('click',queue,true)
+  const hint=root.querySelector('.scrollhint')
+  if(!window.inPlace){if(hint)hint.textContent='网络中断，请刷新重试';return}
+  if(hint&&pending)hint.firstChild.nodeValue='向下探索'
+  if(pending&&pending.isConnected&&root.getBoundingClientRect().bottom>innerHeight*.65)pending.click()
+ },{once:true})
+})()

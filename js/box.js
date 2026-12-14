@@ -39,7 +39,7 @@
    <path d="M0 362Q119 315 265 353Q484 381 700 321V400H0Z" fill="#7dc580"/>
    ${Array.from({length:32},(_,i)=>`<circle cx="${i*23}" cy="${355+12*Math.sin(i*7.6)}" r="${2+i%3}" fill="${['#fffeeb','#ffd568','#fafbe6','#ff9593'][i%4]}"/>`).join('')}
   </svg>`;
-  function team(order){return `<span class="yb-team">${order.map(i=>`<img draggable="false" alt="" src="assets/c${i}.webp">`).join('')}</span>`;}
+  function team(order){return `<span class="yb-team">${order.map(i=>`<img draggable="false" alt="" src="${window.pic("c"+i)}">`).join('')}</span>`;}
   const stars=Array.from({length:14},(_,i)=>`<i style="left:${4+(i*17)%91}%;top:${8+(i*47)%80}%;font-size:${14+i%5*5}px;animation-delay:-${i*.31}s">✦</i>`).join('');
   window.mountBox=function(container,onOpen,onItem){
     const root=document.createElement('div');
@@ -50,7 +50,7 @@
      <div class="yb-front"><span>✦　YAYA FOREST　✦</span></div><div class="yb-left"></div><div class="yb-right"></div>
      <div class="yb-tray"></div>
      ${items.map(([name,id],i)=>`<button type="button" aria-label="查看${name}" class="yb-slot yb-p${i}" disabled>
-       <span class="yb-real"><span class="yb-leap"><img alt="${name}" src="assets/v${id}.webp" draggable="false" style="clip-path:url(#yb-clip${i})"></span></span><b>＋</b></button>`).join('')}
+       <span class="yb-real"><span class="yb-leap"><img alt="${name}" loading="lazy" src="${window.pic("v"+id)}" draggable="false" style="clip-path:url(#yb-clip${i})"></span></span><b>＋</b></button>`).join('')}
      <div class="yb-lid">
        <button type="button" aria-label="打开牙牙精灵护齿礼盒" aria-expanded="false" class="yb-top">
          <span class="yb-scene">${forest}${stars}
