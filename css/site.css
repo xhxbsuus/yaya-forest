@@ -388,3 +388,18 @@ header{padding:18px 5.25vw}.brand{font-size:21px;gap:6px}.brand img{width:1.68em
  .scene{min-height:630px}.hero-head{top:12%}.ticket-entry{bottom:4%}
 }
 
+
+/* 旧版 Safari 的视口单位与合成层回退。 */
+@supports not (height:1svh){
+ :root{--vh:100vh}
+ #home .hero-head{width:min(56vw,93vh)}
+ #home .company{width:min(82vw,131vh)}
+ @media(max-width:760px),(max-aspect-ratio:9/10){
+  #home .hero-head{width:94vw;top:13%}
+  #home .company{width:min(96vw,65vh);height:min(52vw,28vh);bottom:24%}
+ }
+}
+@media(hover:none) and (pointer:coarse){
+ #home .woods{will-change:auto;filter:none}
+ #home .company,#home .hero-head{-webkit-backface-visibility:visible;backface-visibility:visible}
+}

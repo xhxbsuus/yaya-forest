@@ -44,13 +44,13 @@
   const btn=document.createElement('button')
   btn.className='fy-volume';btn.setAttribute('aria-label','阅读《'+b.title+'》')
   btn.style.setProperty('--cloth',b.color)
-  btn.innerHTML='<span class="fy-object"><i class="fy-backcover"></i><i class="fy-pages"></i><i class="fy-side"></i><i class="fy-head"></i><span class="fy-cover"><img alt="" draggable="false" src="'+cover+'"></span></span>'
+  btn.innerHTML='<span class="fy-object"><i class="fy-backcover"></i><i class="fy-pages"></i><i class="fy-side"></i><i class="fy-head"></i><span class="fy-cover"><img loading="lazy" decoding="async" alt="" draggable="false" src="'+cover+'"></span></span>'
   btn.onclick=()=>open(i)
   stack.append(btn)
   const tab=document.createElement('button')
   tab.className='fy-choice';tab.setAttribute('aria-label','选择《'+b.title+'》')
   tab.title=b.title
-  tab.innerHTML='<span><img alt="" draggable="false" src="'+cover+'"></span>'
+  tab.innerHTML='<span><img loading="lazy" decoding="async" alt="" draggable="false" src="'+cover+'"></span>'
   tab.onclick=()=>i===n?open(n):show(i)
   rack.append(tab)
  }
